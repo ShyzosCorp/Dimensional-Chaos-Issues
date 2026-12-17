@@ -1,40 +1,62 @@
 ---
 title: "Dimensional expeditions"
-description: "Your personal 15-minute return timer, where the gateway takes you, and how to escape through a Dimensional Fracture."
+description: "How the gateway works: day and night, where it takes you, your personal 15 minutes and how to come back in time."
 ---
 
-Your island's gateway takes you to another dimension for resources you can't get from the OneBlock. The dimensions themselves come from other mods; the modpack includes them.
+Your island's gateway opens on another dimension each day. Go there for resources the OneBlock doesn't give, then come back through your **return gateway** before your time runs out.
 
-## Day, night and the gateway
+## In short
 
-A Minecraft day lasts 20 minutes in the pack: 15 minutes of day, then 5 minutes of night. The home gateway is open during the day and closes at night. Sleeping can't skip the night, and `/time set` is turned off.
+1. **Go during the day.** The home gateway is open in daytime only.
+2. **Step through.** You arrive on a small platform next to your return gateway. Your **15 minutes** start when you arrive.
+3. **Explore and gather.** The HUD and the Rift Compass show the way back and your time left.
+4. **Walk back into your return gateway** before the timer ends.
+
+If you miss it, you're trapped until you repair the fracture: see [Fracture escape](../fracture-escape/).
+
+## Day and night
+
+One full day lasts **17 minutes**: **15 minutes of day**, then **2 minutes of night**.
+
+- **Day:** the home gateway is open.
+- **Night:** the home gateway closes. Players already out on an expedition aren't affected: they keep their own timer.
+- **Sleeping:** beds work once night has fallen. When half of the players in the Overworld sleep, the night is skipped and a new day starts with a new destination. Players who are AFK, at the hub, on an expedition or spectating don't count.
+- During a **blood moon**, beds don't work until it sets.
+
+`/time set` is turned off. `/dc status` shows how long the day or night has left.
 
 ## Your 15 minutes
 
-Each player gets **15 minutes** from the moment they step through the gateway. The time is yours: your teammates have their own. If you come home and go back to the same dimension during the same day, you continue with the time you had left. The next day starts fresh.
+- Each player gets **15 minutes** from the moment they arrive. The time is **yours**: your teammates have their own.
+- The timer only runs while you are playing. Logging out pauses it.
+- If you come home and go back during the same day, you continue with the time you had left. The next day starts fresh.
+- You get warnings at **60 seconds**, **30 seconds** and **10 seconds**. The HUD turns amber, orange, then red.
 
-The timer only counts while you're playing. The HUD and your Rift Compass show where your return portal is and how long you have left. You get warnings at 5 minutes, 1 minute and 10 seconds.
-
-Nightfall closes the home gateway, but players already out on an expedition aren't trapped by it: they still have their own time to get back.
-
-During an expedition, teleport commands such as `/spawn`, `/home`, `/sethome`, `/back`, `/tpa` and `/warp` are blocked until you come home through your return portal.
+:::caution[No shortcuts home]
+During an expedition, teleport commands such as `/spawn`, `/home`, `/back`, `/tpa`, `/warp`, `/rtp`, team homes and `/hub` are blocked. The return gateway is the way home.
+:::
 
 ## Where the gateway goes
 
-Each island gets one destination per day, and never the same one twice in a row when another is available. The dawn message and `/dc rotate` name the dimension your own island's gateway opens to. Dimensions you unlocked recently come up more often; the early ones still come back now and then.
+Each island gets **one destination per day**, and never the same one twice in a row when another is available. The dawn message and `/dc status` tell you where your gateway opens today.
 
-When your current expansion chapter needs a dimension you haven't visited yet, the gateway takes you there first, at most every other day. `/dc status` lists the dimensions you still have to visit. See [Island expansion](../island-expansion/) for which dimension opens at which tier.
+- Your island tier decides which dimensions are possible. See the table in [Island expansion](../island-expansion/#new-dimensions).
+- Dimensions from your two latest tiers come up more often. The early ones still come back now and then.
+- When your expansion chapter needs a dimension you haven't visited, the gateway takes you there first, at most every other day.
 
-## If you miss the portal
+When you step in, the gateway looks for a safe spot: no lava, no void, no drop, and you can walk away from the platform. You may see **Preparing your arrival…**: stay at the gateway and step in again when your arrival is ready. If no safe spot is found, the gateway stays closed and asks you to try again: no time is used.
 
-Your return portal closes and you're trapped. The only way home is through the Dimensional Fracture, and Rift Guardians spawn around it.
+## Before you go
 
-- Each guardian drops 2 Dimensional Fragments. A wave always holds enough fragments for the repair.
-- The repair needs 4 fragments at tiers 0 to 2, 5 at tiers 3 to 5 and 6 from tier 6. Right-click the fracture with your fragments, then step in.
-- Guardians get stronger, better armed and more numerous as your island grows: 3 at tier 0, up to 6 at tier 8.
-- If fragments get lost (lava, the void), a safety guardian brings 2 more once, after 3 minutes.
-- Ordinary monsters don't drop fragments. You can also craft them from quartz, amethyst and glowstone.
+- Bring food, a weapon, armour and blocks.
+- Bring **a few Dimensional Fragments**: if you miss your return gateway, they let you repair the fracture faster.
+- Note the time. Leave a margin: some dimensions are big and dangerous.
+- Bring a **Rift Compass** (a fragment surrounded by 4 iron ingots). It points to your return gateway.
 
-While you're trapped, teleport commands, other portals and dying won't take you home. Falling out of the Aether doesn't count either. Once used, the fracture closes into crying obsidian.
+## Dangers out there
 
-If the escape seems broken, report it rather than editing your world files.
+Each day has a **Daily Threat**: undead, Nether creatures, End enemies, arcane monsters, beasts or a mix. Away from your island, extra monsters of that kind can appear near you, stronger as your island grows. Your HUD shows it as **Today's threat**.
+
+## If you die on an expedition
+
+You respawn on the arrival platform in that dimension, not at home. Your items wait in your grave. See [Death and graves](../death-and-graves/).

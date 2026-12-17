@@ -1,14 +1,18 @@
 ---
-title: "Multijoueur"
-description: "Joue à Dimensional Chaos avec tes amis : le serveur officiel, Slate Teams, les îles partagées et la réinitialisation de l’inventaire quand tu rejoins une équipe."
-tableOfContents: false
+title: "Équipes et multijoueur"
+description: "Jouer avec des amis : rejoindre le serveur officiel, créer ou rejoindre une équipe, ce qu’une équipe partage, la protection des îles et ce que deviennent tes objets quand tu rejoins."
+tableOfContents: true
 ---
 
-Utilise la même version du pack que le serveur. Les équipes passent par Slate Teams, déjà inclus dans le modpack.
+Tu peux jouer seul, avec des amis sur une île partagée, ou sur le serveur officiel avec tout le monde. Les équipes utilisent Slate Teams, inclus dans le modpack.
 
 ## Serveur officiel
 
-Envie de jouer avec d’autres ? Rejoins le serveur officiel sur **play-dc.shyzos.xyz**. Le modpack l’ajoute à ta liste de serveurs au premier lancement du jeu : il apparaît donc sur l’écran multijoueur. Si tu le supprimes ou le renommes, il ne revient pas.
+Rejoins **play-dc.shyzos.xyz**. Le modpack l’ajoute à ta liste de serveurs au premier lancement du jeu. Si tu l’as supprimé, ajoute-le toi-même dans **Multijoueur > Ajouter un serveur**.
+
+- Utilise la **même version de Dimensional Chaos** que le serveur (1.1.7.1). Sinon, le serveur refuse la connexion et t’explique pourquoi.
+- La première fois, tu arrives au **hub**. Utilise la boussole ou le portail **Jouer** pour aller sur ton île. Voir [Hub et récompenses](../hub-and-rewards/).
+- `/discord` te donne une invitation au Discord de Dimensional Chaos.
 
 Le serveur officiel est hébergé par Apex Hosting, notre partenaire d’hébergement officiel. Tu veux ton propre serveur ? Passe par notre lien partenaire :
 
@@ -16,30 +20,54 @@ Le serveur officiel est hébergé par Apex Hosting, notre partenaire d’héberg
 
 ## Créer une équipe
 
-Ouvre le menu des équipes de Slate Teams (**K** par défaut) et choisis **Créer une équipe**. Donne-lui un nom, puis clique sur **Fonder l’équipe**. Tu gardes ton île et tes objets, et ton île devient celle de l’équipe. Tes quêtes terminées et tes récompenses récupérées passent dans l’équipe, donc l’île garde son palier. Ça marche que tu sois opérateur ou non.
+1. Appuie sur **K** pour ouvrir le menu Slate Teams.
+2. Choisis **Créer une équipe**, donne un nom, puis **Fonder l’équipe**.
 
-`/dc team create <nom>` fait la même chose depuis le chat, et `/dc team info` affiche ton équipe et ton île.
+Tu gardes ton île et tes objets : ton île devient l’île de l’équipe. Tes quêtes et récompenses sont conservées, donc l’île garde son palier. `/dc team create <nom>` fait la même chose depuis le chat, et `/dc team info` affiche ton équipe et ton île.
+
+:::note
+D’autres mods utilisent aussi **K** par défaut. Si K n’ouvre pas le menu d’équipe chez toi, cherche Slate Teams dans **Options > Commandes > Raccourcis clavier**.
+:::
 
 ## Inviter et rejoindre
 
-Invite des joueurs depuis le menu des équipes avec **Inviter un joueur**, ou avec la commande Slate `/team invite <joueur>`. Les invitations expirent au bout d’un moment.
+1. Un membre de l’équipe t’invite depuis le menu d’équipe avec **Inviter un joueur**, ou avec `/team invite <joueur>`.
+2. Tu acceptes depuis ton propre menu d’équipe, ou avec le lien **[Accepter]** dans le chat.
 
-Le joueur invité accepte depuis son propre menu des équipes, ou avec le lien **[Accepter]** dans le chat.
+:::danger[Rejoindre une équipe te réinitialise une fois]
+Accepter une invitation réinitialise ton **inventaire**, ton **armure et tes accessoires**, ton **coffre de l’Ender**, ton **XP** et tes **tombes non récupérées**, une seule fois. Les blocs et coffres que tu as posés restent en place. Avant d’accepter, range tes affaires dans un coffre, récupère tes tombes et termine ton expédition en cours.
+:::
 
-**Accepter une invitation te fait rejoindre l’équipe tout de suite et réinitialise, une seule fois, ton inventaire, tes accessoires, ton coffre de l’Ender, ton XP et tes tombes non récupérées.** Les blocs et les coffres que tu as posés restent où ils sont. Range tes affaires dans un coffre et termine ton expédition en cours avant d’accepter.
-
-Les joueurs peuvent aussi demander à rejoindre depuis la liste des équipes. Une demande n’ajoute jamais personne toute seule : un membre qui a le droit d’inviter l’approuve, ce qui la transforme en invitation. Si le joueur est connecté, il rejoint tout de suite, avec la même réinitialisation. Les demandes expirent au bout de 30 minutes, et les équipes sur invitation ne les acceptent pas.
+Tu peux aussi demander à rejoindre depuis la liste des équipes. Une demande n’ajoute jamais personne toute seule : un membre qui peut inviter l’approuve, ce qui la transforme en invitation, avec la même réinitialisation. Les équipes sur invitation seulement ne prennent pas de demandes.
 
 ## Ce que l’équipe partage
 
-Les membres de l’équipe partagent l’île, le OneBlock et sa réserve de six emplacements, ainsi que le palier de l’île. La progression et les récompenses des quêtes suivent les réglages de quêtes Slate du pack. Chaque joueur a son propre compte à rebours d’expédition.
+| Partagé par l’équipe | À toi seul |
+| --- | --- |
+| L’île et sa bordure | Ton inventaire et ton coffre de l’Ender |
+| Le OneBlock, son compteur et sa réserve | Ton minuteur d’expédition |
+| Le palier de l’île et la progression des quêtes | Tes tombes |
 
-`/spawn` te ramène sur ton île, que tu joues seul ou en équipe, et c’est là que tu réapparais.
+`/spawn` t’emmène sur ta propre île, en solo ou en équipe, et c’est là que tu réapparais.
 
-## Partir, exclure ou céder l’équipe
+## Protection des îles
 
-Passe par le menu des équipes pour partir, exclure un membre, céder la propriété ou dissoudre l’équipe. Slate te demande de confirmer. Les objets, le stockage, l’XP et les tombes sont conservés. Un joueur qui part ou qui se fait exclure retourne sur sa propre île. L’île de l’équipe reste à l’équipe, et le fondateur la récupère si l’équipe est dissoute.
+Chaque carré d’île appartient à son équipe, ou à son joueur solo, revendiqué ou non. Sur l’île d’une autre équipe, tu ne peux pas :
 
-Les mêmes actions existent en commandes : `/dc team leave`, `/dc team kick <membre>`, `/dc team transfer <membre>` et `/dc team disband`. Chacune te demande de confirmer dans les 60 secondes.
+- casser ou poser des blocs, ni utiliser portes, coffres et machines ;
+- utiliser des seaux, ni frapper ou utiliser animaux, villageois, cadres, bateaux et wagonnets ;
+- ramasser d’autres objets que ceux que tu as lâchés.
 
-Les changements d’équipe sont refusés tant que quelqu’un porte un bloc ou une créature avec Carry On. Pose-le d’abord. Si un changement est refusé pour une autre raison, lis le message et demande au propriétaire du serveur. N’essaie pas de contourner le refus en modifiant les données des joueurs.
+Les balles et les explosions causées par un joueur n’abîment pas les îles où ce joueur ne peut pas construire. Tu peux revendiquer des chunks avec Slate Teams dans l’Overworld, uniquement à côté de ton propre carré d’île.
+
+:::tip
+Sur les parties de ton île non revendiquées, les animaux peuvent encore être blessés par des flèches, des balles ou du feu venus de l’extérieur. Revendique les chunks de ton île avec Slate Teams pour les protéger.
+:::
+
+## Quitter, exclure ou céder
+
+Utilise le menu d’équipe pour quitter, exclure un membre, céder la propriété ou dissoudre l’équipe. Tes objets, ton stockage, ton XP et tes tombes sont conservés. Un joueur qui part ou qui est exclu retourne sur sa propre île. L’île de l’équipe reste à l’équipe ; le fondateur la récupère si l’équipe est dissoute.
+
+Les mêmes actions existent dans le chat : `/dc team leave`, `/dc team kick <membre>`, `/dc team transfer <membre>` et `/dc team disband`. Chacune te donne une commande de confirmation à taper dans les 60 secondes.
+
+Les changements d’équipe sont refusés pendant que quelqu’un porte un bloc ou une créature avec Carry On. Pose-le d’abord. Si un changement est refusé, lis le message : rien n’a été modifié ni perdu.

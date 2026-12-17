@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { rootURL } from '../site.config.mjs';
 
 const dist = resolve('dist');
-const guides = ['', 'installation/', 'getting-started/', 'oneblock-progression/', 'dimensional-expeditions/', 'island-expansion/', 'multiplayer/', 'troubleshooting/'];
+const guides = ['', 'getting-started/', 'installation/', 'oneblock-progression/', 'island-expansion/', 'dimensional-expeditions/', 'fracture-escape/', 'death-and-graves/', 'multiplayer/', 'hub-and-rewards/', 'faq/', 'commands/', 'troubleshooting/'];
 // English at the root, French and Simplified Chinese under their locale folders.
 const slugs = ['', 'fr/', 'zh-cn/'].flatMap(locale => guides.map(guide => locale + guide));
 const read = path => readFileSync(join(dist, path), 'utf8');
@@ -12,7 +12,7 @@ const attrs = tag => Object.fromEntries([...tag.matchAll(/([\w:-]+)=["']([^"']*)
 const rootPath = rootURL.pathname;
 const sitemap = read('sitemap-0.xml');
 const sitemapURLs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]).sort();
-assert.deepEqual(sitemapURLs, slugs.map(slug => new URL(slug, rootURL).href).sort(), 'Sitemap must contain exactly the eight guides in each language');
+assert.deepEqual(sitemapURLs, slugs.map(slug => new URL(slug, rootURL).href).sort(), 'Sitemap must contain exactly the homepage and the twelve guides in each language');
 assert.ok(read('sitemap-index.xml').includes(new URL('sitemap-0.xml', rootURL).href));
 const robots = read('robots.txt');
 assert.ok(robots.includes(`Sitemap: ${new URL('sitemap-index.xml', rootURL).href}`));
@@ -49,4 +49,4 @@ assert.ok(existsSync(join(dist, 'pagefind/pagefind.js')), 'Pagefind runtime miss
 const pagefind = readdirSync(join(dist, 'pagefind'), { recursive: true });
 assert.ok(pagefind.some(name => name.endsWith('.pf_index')), 'Pagefind index missing');
 assert.ok(pagefind.some(name => name.endsWith('.pf_fragment')), 'Pagefind fragments missing');
-console.log(`Checked eight guides in three languages, ${links} local links/assets, canonical URLs, metadata, sitemap, robots and Pagefind files.`);
+console.log(`Checked the homepage and twelve guides in three languages, ${links} local links/assets, canonical URLs, metadata, sitemap, robots and Pagefind files.`);

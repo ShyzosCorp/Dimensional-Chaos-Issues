@@ -1,8 +1,14 @@
 ---
-// The site uses one dark, game-style theme, so the theme is fixed to dark.
+// Dark is the house theme. A reader who picks the light theme keeps it (localStorage).
+// Inlined so the page never flashes the wrong theme.
 ---
 
 <script is:inline>
-  document.documentElement.dataset.theme = 'dark';
-  window.StarlightThemeProvider = { updatePickers() {} };
+  (() => {
+    let stored = null;
+    try { stored = localStorage.getItem('starlight-theme'); } catch {}
+    const theme = stored === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    window.StarlightThemeProvider = { updatePickers() {} };
+  })();
 </script>

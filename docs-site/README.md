@@ -1,6 +1,8 @@
 # Documentation site
 
-Astro Starlight serves the eight guides in English, French and Simplified Chinese. Gameplay information is up to date for **1.1.2 Beta**; check a newer release before updating those claims.
+Astro Starlight serves the homepage and twelve guides in English, French and Simplified Chinese. Gameplay information is checked against **1.1.7.1**; the version shown on the pages comes from `src/version.ts`. Check a newer release before updating those claims.
+
+The guides are written for new players: short steps, one topic per page, and a [FAQ](src/content/docs/faq.md). The sidebar groups them as Start here (your first hour, installation), Your island, Expeditions (including the fracture escape and graves), Playing together and Help (FAQ, commands, troubleshooting).
 
 ## Local work
 
@@ -15,7 +17,11 @@ npm run preview
 
 Open the printed local URL with `/Dimensional-Chaos-Issues/` at the end. Search uses the production Pagefind index, so check it with `preview` after building. `npm run dev` is useful for writing, but isn't the search test.
 
-Guides live in `src/content/docs/`: English at the root, French in `fr/` and Simplified Chinese in `zh-cn/`, with the same file names. Change all three when a guide changes; Starlight shows the English page when a translation is missing. Sidebar labels are translated in `astro.config.mjs`. Keep their titles and descriptions useful, and use relative links between guides so both the project path and a future custom domain work. Starlight supplies the sidebar, mobile navigation, search and sitemap. Styling is in `src/styles/custom.css`.
+Guides live in `src/content/docs/`: English at the root, French in `fr/` and Simplified Chinese in `zh-cn/`, with the same file names. Change all three when a guide changes; Starlight shows the English page when a translation is missing. Sidebar labels are translated in `astro.config.mjs`. Keep their titles and descriptions useful (the description is shown under each page title), and use relative links between guides so both the project path and a future custom domain work. Starlight supplies the sidebar, mobile navigation, search and sitemap.
+
+Writing conventions: keep guides in `.md` (the website imports some of them as plain Markdown). Numbered lists render as steps, `:::tip`, `:::note`, `:::caution` and `:::danger` render as callouts, and the FAQ uses `<details>` blocks. Use the names the game shows in each language (for example *palier* in French).
+
+Styling: `src/styles/custom.css` holds the theme tokens (dark by default, light on request through the header button) and the guide styles; `src/styles/landing.css` styles the homepage (`src/components/Landing.astro`). When you add or rename a guide, also update the list in `scripts/check-build.mjs`.
 
 The default public URL will be:
 

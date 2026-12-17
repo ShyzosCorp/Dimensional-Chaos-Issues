@@ -1,14 +1,18 @@
 ---
-title: "Multiplayer"
-description: "Play Dimensional Chaos with friends: the official server, Slate Teams, shared islands and the team-join inventory reset."
-tableOfContents: false
+title: "Teams and multiplayer"
+description: "Play with friends: join the official server, create or join a team, what a team shares, island protection and what happens to your items when you join."
+tableOfContents: true
 ---
 
-Use the same pack version as the server. Teams use Slate Teams, which the modpack includes.
+You can play alone, with friends on a shared island, or on the official server with everyone. Teams use Slate Teams, which the modpack includes.
 
 ## Official server
 
-Want to play with others? Join the official server at **play-dc.shyzos.xyz**. The modpack adds it to your server list the first time you start the game, so it shows on the multiplayer screen. If you remove or rename it, it doesn't come back.
+Join **play-dc.shyzos.xyz**. The modpack adds it to your server list the first time you start the game. If you removed it, add it again yourself in **Multiplayer > Add Server**.
+
+- Use the **same Dimensional Chaos version** as the server (1.1.7.1). Otherwise the server refuses the connection and tells you why.
+- The first time you join, you arrive at the **hub**. Use the compass or the **Play** portal to go to your island. See [Hub and rewards](../hub-and-rewards/).
+- `/discord` gives you an invite to the Dimensional Chaos Discord.
 
 The official server is hosted by Apex Hosting, our official hosting partner. Want your own server? Get one through our partner link:
 
@@ -16,30 +20,54 @@ The official server is hosted by Apex Hosting, our official hosting partner. Wan
 
 ## Create a team
 
-Open the Slate Teams menu (**K** by default) and choose **Create a team**. Pick a name, then **Found team**. You keep your island and items, and your island becomes the team's island. Your completed quests and claimed rewards carry over to the team, so the island keeps its tier. This works whether you're an operator or not.
+1. Press **K** to open the Slate Teams menu.
+2. Choose **Create a team**, pick a name, then **Found team**.
 
-`/dc team create <name>` does the same from chat, and `/dc team info` shows your team and island.
+You keep your island and your items: your island becomes the team's island. Your quests and rewards carry over, so the island keeps its tier. `/dc team create <name>` does the same from chat, and `/dc team info` shows your team and island.
+
+:::note
+Other mods also use **K** by default. If K doesn't open the team menu for you, look for Slate Teams in **Options > Controls > Key Binds**.
+:::
 
 ## Invite and join
 
-Invite players from the team menu with **Invite player**, or with Slate's `/team invite <player>`. Invitations expire after a while.
+1. A team member invites you from the team menu with **Invite player**, or with `/team invite <player>`.
+2. You accept from your own team menu, or with the **[Accept]** link in chat.
 
-The invited player accepts from their own team menu, or with the **[Accept]** link in chat.
+:::danger[Joining a team resets you once]
+Accepting an invitation resets your **inventory**, **armour and accessories**, **Ender Chest**, **XP** and **unrecovered graves**, once. Blocks and chests you placed stay where they are. Before you accept, put your things in a chest, collect your graves and finish any expedition.
+:::
 
-**Accepting an invitation joins the team right away and resets your inventory, accessories, Ender Chest, XP and unrecovered graves, once.** Blocks and chests you placed stay where they are. Put your stuff in a chest and finish any expedition before you accept.
-
-Players can also ask to join from the team list. A request never adds anyone by itself: a member who can invite approves it, which turns it into an invitation. If the player is online, they join right away, with the same reset. Requests expire after 30 minutes, and invite-only teams don't take them.
+You can also ask to join from the team list. A request never adds anyone by itself: a member who can invite approves it, which turns it into an invitation, with the same reset. Invite-only teams don't take requests.
 
 ## What the team shares
 
-Team members share the island, the OneBlock and its six-slot reserve, and the island tier. Quest progress and rewards follow the pack's Slate quest settings. Each player has their own expedition timer.
+| Shared by the team | Your own |
+| --- | --- |
+| The island and its border | Your inventory and Ender Chest |
+| The OneBlock, its counter and its reserve | Your expedition timer |
+| The island tier and quest progress | Your graves |
 
 `/spawn` takes you to your own island, solo or team, and that's where you respawn.
 
+## Island protection
+
+Each island square belongs to its team, or to its solo player, claimed or not. On another team's island you can't:
+
+- break or place blocks, or use doors, chests and machines;
+- use buckets, or hurt or use animals, villagers, item frames, boats and minecarts;
+- pick up items other than the ones you dropped.
+
+Bullets and explosions caused by a player don't damage islands where that player can't build. You can claim chunks with Slate Teams in the Overworld, only next to your own island square.
+
+:::tip
+On the parts of your island you haven't claimed, animals can still be hurt with arrows, bullets or fire from outside. Claim your island's chunks with Slate Teams to protect them.
+:::
+
 ## Leave, remove or hand over
 
-Use the team menu to leave, remove a member, hand over ownership or disband. Slate asks you to confirm. Items, storage, XP and graves are kept. A player who leaves or is removed goes back to their own island. The team island stays with the team, and the founder gets it back if the team is disbanded.
+Use the team menu to leave, remove a member, hand over ownership or disband. Your items, storage, XP and graves are kept. A player who leaves or is removed goes back to their own island. The team island stays with the team; the founder gets it back if the team is disbanded.
 
-The same actions exist as commands: `/dc team leave`, `/dc team kick <member>`, `/dc team transfer <member>` and `/dc team disband`. Each one asks you to confirm within 60 seconds.
+The same actions exist in chat: `/dc team leave`, `/dc team kick <member>`, `/dc team transfer <member>` and `/dc team disband`. Each one gives you a confirmation command to type within 60 seconds.
 
-Team changes are refused while someone is carrying a block or a creature with Carry On. Put it down first. If a change is refused for another reason, read the message and ask the server owner. Don't try to get around it by editing player data.
+Team changes are refused while someone is carrying a block or a creature with Carry On. Put it down first. If a change is refused, read the message: nothing was changed or lost.

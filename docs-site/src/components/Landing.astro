@@ -1,12 +1,15 @@
 ---
-// Homepage for each language: hero, key numbers, guides, dimensions, mod items and the official server.
+// Homepage for each language: hero, the beginner path, help when trapped, every guide,
+// the dimensions, the mod's items and the official server with its hosting partner.
 import { Image } from 'astro:assets';
 import '../styles/landing.css';
+import { VERSION_LABEL } from '../version';
 import island from '../assets/media/hero-island.webp';
 import gateway from '../assets/media/card-gateway.webp';
 import oneblock from '../assets/media/card-oneblock.webp';
 import expedition from '../assets/media/card-expedition.webp';
 import expansion from '../assets/media/card-expansion.webp';
+import trapped from '../assets/media/card-trapped.webp';
 import rTf from '../assets/media/realm-tf.webp';
 import rAe from '../assets/media/realm-ae.webp';
 import rNether from '../assets/media/realm-nether.webp';
@@ -31,111 +34,176 @@ const BUG = 'https://github.com/ShyzosCorp/Dimensional-Chaos-Issues/issues/new/c
 const SERVER = 'play-dc.shyzos.xyz';
 const APEX = 'https://apexhost.gg/Shyzuu';
 
+type Guide = [slug: string, title: string, text: string];
 const T = {
   en: {
-    eyebrow: 'Player guides · 1.1.5 Beta',
-    tagline: 'Grow your island from a single block, work through the OneBlock phases and plan your next trip through the gateway. These guides cover both the mod and the OneBlock modpack.',
+    eyebrow: `Player guides · ${VERSION_LABEL}`,
+    tagline: 'Start on a single block in the void. Mine it, grow your island, and travel through the gateway to other dimensions, as long as you come back in time.',
     meta: ['Minecraft 1.21.1', 'NeoForge', 'Solo & multiplayer'],
-    start: 'Getting started', install: 'Install it',
-    stats: [['7', 'OneBlock phases'], ['8', 'island tiers'], ['8', 'dimensions'], ['120', 'quests in the modpack']],
-    guidesEyebrow: 'Guides', guidesTitle: 'Find your way',
-    guides: [
-      ['getting-started', 'Getting started', 'Your first world, first resources and first trip through the gateway.'],
-      ['oneblock-progression', 'OneBlock progression', 'Resources, tools and the seven phases.'],
-      ['dimensional-expeditions', 'Dimensional expeditions', 'Your 15 minutes, and how to get home if you miss the portal.'],
-      ['island-expansion', 'Island expansion', 'Chapters, more space and new dimensions.'],
-    ],
-    small: [
-      ['installation', 'Installation', 'The modpack, or the mod in your own pack.'],
-      ['multiplayer', 'Multiplayer', 'Teams, shared islands and the official server.'],
-      ['troubleshooting', 'Troubleshooting', 'Common problems and how to report a bug.'],
-    ],
+    start: 'New here? Start with your first hour', install: 'Install the pack',
+    pathEyebrow: 'Start here', pathTitle: 'Your path, step by step',
+    pathText: 'New to Dimensional Chaos? Follow these five steps in order. Each one links to the guide that explains it.',
+    path: [
+      ['installation', 'Install', 'Get the modpack from the CurseForge App, or join the official server.'],
+      ['getting-started', 'Your first hour', 'Mine the OneBlock, make tools, open the quest book.'],
+      ['oneblock-progression', 'Grow the OneBlock', 'Seven phases unlock new blocks as you mine.'],
+      ['dimensional-expeditions', 'Go on an expedition', '15 minutes in another dimension. Come back through your return gateway.'],
+      ['island-expansion', 'Expand your island', 'Finish a quest chapter to push your border and unlock new dimensions.'],
+    ] as Guide[],
+    sosEyebrow: 'Stuck?', sosTitle: 'Trapped in a dimension?',
+    sosText: 'Your return gateway closed? Don’t panic: there is always a way home. Fight the Rift Guardians, collect Dimensional Fragments and repair the fracture.',
+    sosCta: 'How to escape', sosAlt: 'What happens to my items when I die?',
+    guidesEyebrow: 'All guides', guidesTitle: 'Find what you need',
+    groups: [
+      ['The basics', [
+        ['getting-started', 'Your first hour', 'From a single block to your first expedition.'],
+        ['oneblock-progression', 'OneBlock progression', 'The seven phases, the reserve and who can mine.'],
+        ['island-expansion', 'Island expansion', 'Eight chapters, a bigger border, new dimensions.'],
+      ]],
+      ['Expeditions', [
+        ['dimensional-expeditions', 'Dimensional expeditions', 'Day and night, your 15 minutes, getting home.'],
+        ['fracture-escape', 'Fracture escape', 'Missed the portal? The step-by-step way out.'],
+        ['death-and-graves', 'Death and graves', 'Where you respawn and how to get your items back.'],
+      ]],
+      ['Playing together', [
+        ['multiplayer', 'Teams and multiplayer', 'The official server, teams and island protection.'],
+        ['hub-and-rewards', 'Hub and rewards', 'Crates, keys, votes, titles and cosmetics.'],
+        ['installation', 'Installation', 'The modpack, or the mod in your own pack.'],
+      ]],
+      ['Help', [
+        ['faq', 'FAQ', 'Short answers to the questions players ask most.'],
+        ['commands', 'Commands', 'Every player command on one page.'],
+        ['troubleshooting', 'Troubleshooting', 'Crashes, missing drops, and how to report a bug.'],
+      ]],
+    ] as [string, Guide[]][],
     realmsEyebrow: 'The gateway', realmsTitle: 'Eight dimensions to explore',
-    realmsText: 'Each island tier opens new destinations. Your gateway picks one a day, so no two trips in a row are the same.',
+    realmsText: 'Each island tier unlocks new destinations. Your gateway opens on one of them each day.',
     tier: 'Tier',
     realms: ['Twilight Forest', 'The Aether', 'The Nether', 'The Undergarden', 'Mining World', 'The End', 'The Other', 'The Otherside'],
-    itemsEyebrow: 'The mod', itemsTitle: 'What the mod adds',
+    itemsEyebrow: 'The mod', itemsTitle: 'Five items to know',
     items: [
-      ['Permanent Dimensional Gateway', 'Your island’s gateway. It opens on a new dimension every day.'],
-      ['Expedition Return Gateway', 'Your way home, for 15 minutes from the moment you step through.'],
-      ['Dimensional Fracture', 'Missed the portal? Repair it with fragments, then step in to escape.'],
-      ['Dimensional Fragment', 'Dropped by Rift Guardians. A fracture takes 4 to 6.'],
-      ['Rift Compass', 'Points to your return gateway or the fracture.'],
+      ['Permanent Dimensional Gateway', 'On your island. Opens on a new dimension each day.'],
+      ['Expedition Return Gateway', 'Your way home. Open for 15 minutes from your arrival.'],
+      ['Dimensional Fracture', 'The emergency exit if you miss your return gateway.'],
+      ['Dimensional Fragment', 'Repairs the fracture. Dropped by Rift Guardians, or crafted.'],
+      ['Rift Compass', 'Points to your return gateway, or to the fracture.'],
     ],
     serverEyebrow: 'Play together', serverTitle: 'Join the official server',
     serverText: 'The modpack adds it to your server list the first time you start the game. You can also add it yourself:',
     hosting: 'The official server is hosted by Apex Hosting, our official hosting partner. Want your own server? Get one through our partner link.', hostingAlt: 'Dimensional Chaos × Apex Hosting, official hosting partner: host your server with Apex Hosting',
     copy: 'Copy', copied: 'Copied',
     links: ['The mod on CurseForge', 'The modpack on CurseForge', 'Report a bug'],
-    about: 'The mod brings the OneBlock, island borders, the gateway and the escape mechanics. The modpack adds the other mods, the quest book and the pack settings for the full survival experience.',
-    note: 'Up to date for 1.1.5 Beta. Worlds created with an older version keep some of their old settings, like their OneBlock phases.',
+    note: `Up to date for ${VERSION_LABEL}. Worlds created with an older version keep some of their old settings, such as their OneBlock phases.`,
   },
   fr: {
-    eyebrow: 'Guides du joueur · 1.1.5 Beta',
-    tagline: 'Fais grandir ton île à partir d’un seul bloc, avance dans les phases du OneBlock et prépare ton prochain passage par le portail. Ces guides couvrent le mod comme le modpack OneBlock.',
+    eyebrow: `Guides du joueur · ${VERSION_LABEL}`,
+    tagline: 'Tu commences sur un seul bloc au milieu du vide. Mine-le, agrandis ton île et voyage par le portail vers d’autres dimensions, à condition de rentrer à temps.',
     meta: ['Minecraft 1.21.1', 'NeoForge', 'Solo et multijoueur'],
-    start: 'Bien démarrer', install: 'L’installer',
-    stats: [['7', 'phases du OneBlock'], ['8', 'niveaux d’île'], ['8', 'dimensions'], ['120', 'quêtes dans le modpack']],
-    guidesEyebrow: 'Guides', guidesTitle: 'Trouve ton chemin',
-    guides: [
-      ['getting-started', 'Bien démarrer', 'Ton premier monde, tes premières ressources et ton premier voyage par le portail.'],
-      ['oneblock-progression', 'Progression du OneBlock', 'Ressources, outils et les sept phases.'],
-      ['dimensional-expeditions', 'Expéditions dimensionnelles', 'Tes 15 minutes, et comment rentrer si tu rates le portail.'],
-      ['island-expansion', 'Agrandissement de l’île', 'Chapitres, plus de place et nouvelles dimensions.'],
-    ],
-    small: [
-      ['installation', 'Installation', 'Le modpack, ou le mod dans ton propre pack.'],
-      ['multiplayer', 'Multijoueur', 'Équipes, îles partagées et serveur officiel.'],
-      ['troubleshooting', 'Dépannage', 'Les problèmes courants et comment signaler un bug.'],
-    ],
+    start: 'Nouveau ? Commence par ta première heure', install: 'Installer le pack',
+    pathEyebrow: 'Pour commencer', pathTitle: 'Ton parcours, étape par étape',
+    pathText: 'Tu découvres Dimensional Chaos ? Suis ces cinq étapes dans l’ordre. Chacune renvoie au guide qui l’explique.',
+    path: [
+      ['installation', 'Installer', 'Prends le modpack dans l’app CurseForge, ou rejoins le serveur officiel.'],
+      ['getting-started', 'Ta première heure', 'Mine le OneBlock, fabrique tes outils, ouvre le livre de quêtes.'],
+      ['oneblock-progression', 'Faire évoluer le OneBlock', 'Sept phases débloquent de nouveaux blocs au fil du minage.'],
+      ['dimensional-expeditions', 'Partir en expédition', '15 minutes dans une autre dimension. Rentre par ton portail de retour.'],
+      ['island-expansion', 'Agrandir ton île', 'Termine un chapitre de quêtes pour repousser ta bordure et débloquer des dimensions.'],
+    ] as Guide[],
+    sosEyebrow: 'Coincé ?', sosTitle: 'Bloqué dans une dimension ?',
+    sosText: 'Ton portail de retour s’est fermé ? Pas de panique : il y a toujours un chemin pour rentrer. Bats les Gardiens de la faille, récupère des Fragments dimensionnels et répare la fracture.',
+    sosCta: 'Comment s’échapper', sosAlt: 'Que deviennent mes objets si je meurs ?',
+    guidesEyebrow: 'Tous les guides', guidesTitle: 'Trouve ce qu’il te faut',
+    groups: [
+      ['Les bases', [
+        ['getting-started', 'Ta première heure', 'D’un seul bloc à ta première expédition.'],
+        ['oneblock-progression', 'Progression du OneBlock', 'Les sept phases, la réserve et qui peut miner.'],
+        ['island-expansion', 'Agrandir l’île', 'Huit chapitres, une bordure plus large, de nouvelles dimensions.'],
+      ]],
+      ['Expéditions', [
+        ['dimensional-expeditions', 'Expéditions dimensionnelles', 'Le jour et la nuit, tes 15 minutes, le retour.'],
+        ['fracture-escape', 'S’échapper par la fracture', 'Portail raté ? La sortie, étape par étape.'],
+        ['death-and-graves', 'Mort et tombes', 'Où tu réapparais et comment récupérer tes objets.'],
+      ]],
+      ['Jouer ensemble', [
+        ['multiplayer', 'Équipes et multijoueur', 'Le serveur officiel, les équipes et la protection des îles.'],
+        ['hub-and-rewards', 'Hub et récompenses', 'Caisses, clés, votes, titres et cosmétiques.'],
+        ['installation', 'Installation', 'Le modpack, ou le mod dans ton propre pack.'],
+      ]],
+      ['Aide', [
+        ['faq', 'FAQ', 'Des réponses courtes aux questions les plus fréquentes.'],
+        ['commands', 'Commandes', 'Toutes les commandes du joueur sur une page.'],
+        ['troubleshooting', 'Dépannage', 'Plantages, drops manquants et signaler un bug.'],
+      ]],
+    ] as [string, Guide[]][],
     realmsEyebrow: 'Le portail', realmsTitle: 'Huit dimensions à explorer',
-    realmsText: 'Chaque niveau d’île ouvre de nouvelles destinations. Ton portail en choisit une par jour, jamais deux fois la même d’affilée.',
-    tier: 'Niveau',
+    realmsText: 'Chaque palier d’île débloque de nouvelles destinations. Ton portail s’ouvre sur l’une d’elles chaque jour.',
+    tier: 'Palier',
     realms: ['Forêt du Crépuscule', 'L’Aether', 'Le Nether', 'L’Undergarden', 'Le Monde de minage', 'L’End', 'L’Autre Monde', 'L’Autre Côté'],
-    itemsEyebrow: 'Le mod', itemsTitle: 'Ce que le mod ajoute',
+    itemsEyebrow: 'Le mod', itemsTitle: 'Cinq objets à connaître',
     items: [
-      ['Portail dimensionnel permanent', 'Le portail de ton île. Il s’ouvre sur une nouvelle dimension chaque jour.'],
-      ['Portail de retour d’expédition', 'Ton chemin du retour, pendant 15 minutes dès que tu le franchis.'],
-      ['Fracture dimensionnelle', 'Portail raté ? Répare-la avec des fragments, puis entre pour t’échapper.'],
-      ['Fragment dimensionnel', 'Lâché par les Gardiens de faille. Une fracture en demande 4 à 6.'],
-      ['Boussole de faille', 'Indique ton portail de retour ou la fracture.'],
+      ['Portail dimensionnel permanent', 'Sur ton île. Il s’ouvre sur une nouvelle dimension chaque jour.'],
+      ['Portail de retour d’expédition', 'Ton chemin du retour. Ouvert 15 minutes à partir de ton arrivée.'],
+      ['Fracture dimensionnelle', 'La sortie de secours si tu rates ton portail de retour.'],
+      ['Fragment dimensionnel', 'Répare la fracture. Lâché par les Gardiens de la faille, ou fabriqué.'],
+      ['Boussole de faille', 'Indique ton portail de retour, ou la fracture.'],
     ],
     serverEyebrow: 'Jouer ensemble', serverTitle: 'Rejoins le serveur officiel',
     serverText: 'Le modpack l’ajoute à ta liste de serveurs au premier lancement du jeu. Tu peux aussi l’ajouter toi-même :',
     hosting: 'Le serveur officiel est hébergé par Apex Hosting, notre partenaire d’hébergement officiel. Tu veux ton propre serveur ? Passe par notre lien partenaire.', hostingAlt: 'Dimensional Chaos × Apex Hosting, partenaire d’hébergement officiel : héberge ton serveur chez Apex Hosting',
     copy: 'Copier', copied: 'Copié',
     links: ['Le mod sur CurseForge', 'Le modpack sur CurseForge', 'Signaler un bug'],
-    about: 'Le mod apporte le OneBlock, les bordures d’île, le portail et tout le système d’évasion. Le modpack ajoute les autres mods, le livre de quêtes et les réglages du pack pour l’expérience de survie complète.',
-    note: 'À jour pour la 1.1.5 Beta. Les mondes créés avec une version plus ancienne gardent certains de leurs anciens réglages, comme leurs phases de OneBlock.',
+    note: `À jour pour la ${VERSION_LABEL}. Les mondes créés avec une version plus ancienne gardent certains de leurs anciens réglages, comme leurs phases de OneBlock.`,
   },
   'zh-cn': {
-    eyebrow: '玩家指南 · 1.1.5 Beta',
-    tagline: '从一个方块起步，把岛屿越建越大，一步步推进 OneBlock 的各个阶段，再规划下一次穿越传送门的远征。这些指南同时涵盖模组本体和 OneBlock 整合包。',
+    eyebrow: `玩家指南 · ${VERSION_LABEL}`,
+    tagline: '你从虚空中的一个方块起步。挖掘它，扩大你的岛屿，穿过传送门前往其他维度——只要你能按时回来。',
     meta: ['Minecraft 1.21.1', 'NeoForge', '单人与多人'],
-    start: '新手入门', install: '安装',
-    stats: [['7', 'OneBlock 阶段'], ['8', '岛屿等级'], ['8', '可探索维度'], ['120', '整合包任务']],
-    guidesEyebrow: '指南', guidesTitle: '从这里出发',
-    guides: [
-      ['getting-started', '新手入门', '创建第一个世界，收集第一批资源，完成第一次传送门远征。'],
-      ['oneblock-progression', 'OneBlock 进度', '资源、工具和七个阶段。'],
-      ['dimensional-expeditions', '维度远征', '你的 15 分钟，以及错过传送门后如何回家。'],
-      ['island-expansion', '岛屿扩张', '章节、更大的空间和新维度。'],
-    ],
-    small: [
-      ['installation', '安装', '整合包，或把模组加入你自己的整合包。'],
-      ['multiplayer', '多人游戏', '队伍、共享岛屿和官方服务器。'],
-      ['troubleshooting', '常见问题', '常见问题以及如何报告 bug。'],
-    ],
+    start: '新玩家？从第一个小时开始', install: '安装整合包',
+    pathEyebrow: '从这里开始', pathTitle: '一步一步来',
+    pathText: '第一次玩 Dimensional Chaos？按顺序完成这五步，每一步都链接到对应的指南。',
+    path: [
+      ['installation', '安装', '在 CurseForge 应用中安装整合包，或加入官方服务器。'],
+      ['getting-started', '第一个小时', '挖掘 OneBlock，制作工具，打开任务书。'],
+      ['oneblock-progression', '推进 OneBlock', '挖得越多，七个阶段会解锁越多新方块。'],
+      ['dimensional-expeditions', '开始远征', '在另一个维度停留 15 分钟，再通过归途传送门回家。'],
+      ['island-expansion', '扩展岛屿', '完成任务章节，扩大边界并解锁新维度。'],
+    ] as Guide[],
+    sosEyebrow: '被困了？', sosTitle: '困在其他维度？',
+    sosText: '归途传送门关闭了？别慌，总有回家的路。击败裂隙守卫，收集维度碎片，修复裂隙。',
+    sosCta: '如何逃脱', sosAlt: '死亡后我的物品会怎样？',
+    guidesEyebrow: '全部指南', guidesTitle: '找到你需要的内容',
+    groups: [
+      ['基础', [
+        ['getting-started', '第一个小时', '从一个方块到第一次远征。'],
+        ['oneblock-progression', 'OneBlock 进度', '七个阶段、储备栏以及谁能推进进度。'],
+        ['island-expansion', '岛屿扩展', '八个章节、更大的边界、新的维度。'],
+      ]],
+      ['远征', [
+        ['dimensional-expeditions', '维度远征', '昼夜、你的 15 分钟、如何回家。'],
+        ['fracture-escape', '裂隙逃脱', '错过传送门？一步一步逃出来。'],
+        ['death-and-graves', '死亡与坟墓', '在哪里重生，以及如何取回物品。'],
+      ]],
+      ['一起游玩', [
+        ['multiplayer', '队伍与多人游戏', '官方服务器、队伍和岛屿保护。'],
+        ['hub-and-rewards', '大厅与奖励', '宝箱、钥匙、投票、称号和装饰效果。'],
+        ['installation', '安装', '整合包，或把模组加入你自己的整合包。'],
+      ]],
+      ['帮助', [
+        ['faq', '常见问答', '玩家最常问的问题，简短回答。'],
+        ['commands', '命令', '所有玩家命令汇总在一页。'],
+        ['troubleshooting', '故障排除', '崩溃、掉落物丢失，以及如何报告 bug。'],
+      ]],
+    ] as [string, Guide[]][],
     realmsEyebrow: '传送门', realmsTitle: '八个维度等你探索',
-    realmsText: '每个岛屿等级都会开放新的目的地。传送门每天选择一个，连续两次不会相同。',
+    realmsText: '每个岛屿等级都会解锁新的目的地。传送门每天通往其中一个。',
     tier: '等级',
     realms: ['暮色森林', '天境', '下界', '幽暗地底', '采矿世界', '末地', '异界', '彼方'],
-    itemsEyebrow: '模组', itemsTitle: '模组新增内容',
+    itemsEyebrow: '模组', itemsTitle: '需要认识的五件物品',
     items: [
-      ['永久维度传送门', '岛屿上的传送门，每天通往一个新的维度。'],
-      ['远征归途传送门', '回家的路：从你踏入的那一刻起开放 15 分钟。'],
-      ['维度裂隙', '错过了传送门？用碎片修复裂隙，然后走进去逃脱。'],
-      ['维度碎片', '由裂隙守卫掉落。修复一个裂隙需要 4 到 6 个。'],
+      ['永久维度传送门', '位于你的岛上，每天通往一个新的维度。'],
+      ['远征归途传送门', '回家的路。从你抵达起开放 15 分钟。'],
+      ['维度裂隙', '错过归途传送门时的紧急出口。'],
+      ['维度碎片', '用来修复裂隙。由裂隙守卫掉落，也可以合成。'],
       ['裂隙罗盘', '指向你的归途传送门或裂隙。'],
     ],
     serverEyebrow: '一起游玩', serverTitle: '加入官方服务器',
@@ -143,71 +211,98 @@ const T = {
     hosting: '官方服务器由我们的官方托管合作伙伴 Apex Hosting 托管。想要自己的服务器？可以通过我们的合作伙伴链接开设。', hostingAlt: 'Dimensional Chaos × Apex Hosting 官方托管合作伙伴：在 Apex Hosting 上开设你的服务器',
     copy: '复制', copied: '已复制',
     links: ['CurseForge 上的模组', 'CurseForge 上的整合包', '报告 bug'],
-    about: '模组提供 OneBlock、岛屿边界、传送门和逃脱机制。整合包加入其他模组、任务书和整合包设置，带来完整的生存体验。',
-    note: '内容已更新至 1.1.5 Beta。用旧版本创建的世界会保留部分旧设置，例如 OneBlock 阶段。',
+    note: `内容已更新至 ${VERSION_LABEL}。用旧版本创建的世界会保留部分旧设置，例如 OneBlock 阶段。`,
   },
 }[lang];
 
-const guideImages = [gateway, oneblock, expedition, expansion];
-const smallIcons = [iGateway, iReturn, iCompass];
+const pathImages = [rTf, gateway, oneblock, expedition, expansion];
 const realmImages = [rTf, rAe, rNether, rUg, rMining, rEnd, rOther, rOtherside];
 const realmTiers = [0, 1, 2, 4, 5, 6, 6, 7];
 const itemImages = [iGateway, iReturn, iFracture, iFragment, iCompass];
+const groupIcons = [iGateway, iReturn, iCompass, iFragment];
 ---
 
 <div class="dc-landing not-content">
-  <section class="dc-hero2">
-    <div class="dc-hero2-copy">
-      <p class="dc-pixel-chip"><span class="dc-eyebrow-dot" aria-hidden="true"></span>{T.eyebrow}</p>
+  <section class="dc-hero">
+    <div class="dc-hero-copy">
+      <p class="dc-chip"><span class="dc-eyebrow-dot" aria-hidden="true"></span>{T.eyebrow}</p>
       <p class="dc-wordmark" aria-hidden="true"><span>Dimensional</span> <span>Chaos</span></p>
       <p class="dc-wordmark-sub" aria-hidden="true">OneBlock</p>
-      <p class="dc-hero2-tagline">{T.tagline}</p>
+      <p class="dc-hero-tagline">{T.tagline}</p>
       <div class="dc-actions">
         <a class="dc-btn dc-btn--primary" href="./getting-started/">{T.start}<span aria-hidden="true">→</span></a>
         <a class="dc-btn dc-btn--ghost" href="./installation/">{T.install}</a>
       </div>
       <ul class="dc-meta">{T.meta.map((m) => <li>{m}</li>)}</ul>
     </div>
-    <div class="dc-hero2-art" aria-hidden="true">
-      <div class="dc-hero2-glow"></div>
-      <Image class="dc-hero2-island" src={island} alt="" widths={[450, 900]} sizes="(min-width: 60rem) 30rem, 80vw" loading="eager" fetchpriority="high" />
+    <div class="dc-hero-art" aria-hidden="true">
+      <div class="dc-hero-glow"></div>
+      <Image class="dc-hero-island" src={island} alt="" widths={[450, 900]} sizes="(min-width: 60rem) 30rem, 80vw" loading="eager" fetchpriority="high" />
     </div>
   </section>
 
-  <ul class="dc-stats">
-    {T.stats.map(([n, label]) => (
-      <li><span class="dc-stat-n">{n}</span><span class="dc-stat-l">{label}</span></li>
-    ))}
-  </ul>
-
-  <section class="dc-section">
+  <section class="dc-section" aria-labelledby="dc-path">
     <header class="dc-section-head">
-      <p class="dc-pixel">{T.guidesEyebrow}</p>
-      <h2>{T.guidesTitle}</h2>
+      <p class="dc-kicker">{T.pathEyebrow}</p>
+      <h2 id="dc-path">{T.pathTitle}</h2>
+      <p>{T.pathText}</p>
     </header>
-    <div class="dc-cards">
-      {T.guides.map(([slug, title, text], i) => (
-        <a class="dc-card" href={`./${slug}/`}>
-          <Image src={guideImages[i]} alt="" widths={[400, 800]} sizes="(min-width: 72rem) 18rem, (min-width: 40rem) 45vw, 100vw" />
-          <span class="dc-card-body"><strong>{title}</strong>{' '}<span>{text}</span></span>
-        </a>
+    <ol class="dc-path">
+      {T.path.map(([slug, title, text], i) => (
+        <li>
+          <a class="dc-step" href={`./${slug}/`}>
+            <span class="dc-step-media">
+              <Image src={pathImages[i]} alt="" widths={[320, 640]} sizes="(min-width: 72rem) 14rem, (min-width: 40rem) 45vw, 100vw" />
+              <span class="dc-step-n" aria-hidden="true">{i + 1}</span>
+            </span>
+            <span class="dc-step-body"><strong>{title}</strong>{' '}<span>{text}</span></span>
+          </a>
+        </li>
       ))}
+    </ol>
+  </section>
+
+  <section class="dc-sos" aria-labelledby="dc-sos">
+    <Image class="dc-sos-bg" src={trapped} alt="" widths={[640, 800]} sizes="100vw" />
+    <div class="dc-sos-copy">
+      <p class="dc-kicker dc-kicker--rose">{T.sosEyebrow}</p>
+      <h2 id="dc-sos">{T.sosTitle}</h2>
+      <p>{T.sosText}</p>
+      <div class="dc-actions">
+        <a class="dc-btn dc-btn--rose" href="./fracture-escape/">{T.sosCta}<span aria-hidden="true">→</span></a>
+        <a class="dc-btn dc-btn--ghost" href="./death-and-graves/">{T.sosAlt}</a>
+      </div>
     </div>
-    <div class="dc-minis">
-      {T.small.map(([slug, title, text], i) => (
-        <a class="dc-mini" href={`./${slug}/`}>
-          <Image src={smallIcons[i]} alt="" width={56} height={56} />
-          <span><strong>{title}</strong>{' '}<span>{text}</span></span>
-          <span class="dc-mini-arrow" aria-hidden="true">→</span>
-        </a>
+  </section>
+
+  <section class="dc-section" aria-labelledby="dc-guides">
+    <header class="dc-section-head">
+      <p class="dc-kicker">{T.guidesEyebrow}</p>
+      <h2 id="dc-guides">{T.guidesTitle}</h2>
+    </header>
+    <div class="dc-groups">
+      {T.groups.map(([label, guides], g) => (
+        <section class="dc-group">
+          <h3><Image src={groupIcons[g]} alt="" width={40} height={40} />{label}</h3>
+          <ul>
+            {guides.map(([slug, title, text]) => (
+              <li>
+                <a href={`./${slug}/`}>
+                  <strong>{title}</strong>
+                  <span>{text}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       ))}
     </div>
   </section>
 
-  <section class="dc-section">
+  <section class="dc-section" aria-labelledby="dc-realms">
     <header class="dc-section-head">
-      <p class="dc-pixel">{T.realmsEyebrow}</p>
-      <h2>{T.realmsTitle}</h2>
+      <p class="dc-kicker">{T.realmsEyebrow}</p>
+      <h2 id="dc-realms">{T.realmsTitle}</h2>
       <p>{T.realmsText}</p>
     </header>
     <ul class="dc-realms">
@@ -220,10 +315,10 @@ const itemImages = [iGateway, iReturn, iFracture, iFragment, iCompass];
     </ul>
   </section>
 
-  <section class="dc-section">
+  <section class="dc-section" aria-labelledby="dc-items">
     <header class="dc-section-head">
-      <p class="dc-pixel">{T.itemsEyebrow}</p>
-      <h2>{T.itemsTitle}</h2>
+      <p class="dc-kicker">{T.itemsEyebrow}</p>
+      <h2 id="dc-items">{T.itemsTitle}</h2>
     </header>
     <ul class="dc-items">
       {T.items.map(([name, text], i) => (
@@ -236,10 +331,10 @@ const itemImages = [iGateway, iReturn, iFracture, iFragment, iCompass];
     </ul>
   </section>
 
-  <section class="dc-server">
+  <section class="dc-server" aria-labelledby="dc-server">
     <div class="dc-server-copy">
-      <p class="dc-pixel">{T.serverEyebrow}</p>
-      <h2>{T.serverTitle}</h2>
+      <p class="dc-kicker dc-kicker--cyan">{T.serverEyebrow}</p>
+      <h2 id="dc-server">{T.serverTitle}</h2>
       <p>{T.serverText}</p>
       <div class="dc-address">
         <code>{SERVER}</code>
@@ -260,7 +355,6 @@ const itemImages = [iGateway, iReturn, iFracture, iFragment, iCompass];
     </a>
   </aside>
 
-  <p class="dc-about">{T.about}</p>
   <p class="dc-note">{T.note}</p>
 </div>
 

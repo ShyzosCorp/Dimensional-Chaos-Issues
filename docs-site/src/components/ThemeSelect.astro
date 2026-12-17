@@ -1,3 +1,40 @@
 ---
-// No light/dark switch: the site has a single dark theme (see ThemeProvider.astro).
+// One button that switches between the dark (default) and light themes.
+const locale = Astro.locals.starlightRoute.locale;
+const t = {
+  fr: { light: 'Passer au thème clair', dark: 'Passer au thème sombre' },
+  'zh-cn': { light: '切换到浅色主题', dark: '切换到深色主题' },
+}[locale ?? ''] ?? { light: 'Switch to the light theme', dark: 'Switch to the dark theme' };
 ---
+
+<dc-theme-toggle data-light={t.light} data-dark={t.dark}>
+  <button type="button" class="dc-theme-toggle" aria-label={t.light} title={t.light}>
+    <svg class="dc-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="dc-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z" fill="currentColor"/></svg>
+  </button>
+</dc-theme-toggle>
+
+<script>
+  class DcThemeToggle extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button');
+      if (!button) return;
+      const sync = () => {
+        const light = document.documentElement.dataset.theme === 'light';
+        const label = (light ? this.dataset.dark : this.dataset.light) ?? '';
+        button.setAttribute('aria-label', label);
+        button.title = label;
+      };
+      sync();
+      button.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('starlight-theme', next); } catch {}
+        document.querySelectorAll('dc-theme-toggle').forEach((el) => (el as DcThemeToggle).refresh());
+      });
+      this.refresh = sync;
+    }
+    refresh = () => {};
+  }
+  customElements.define('dc-theme-toggle', DcThemeToggle);
+</script>

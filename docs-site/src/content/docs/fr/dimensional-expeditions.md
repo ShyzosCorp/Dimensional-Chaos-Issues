@@ -1,40 +1,62 @@
 ---
 title: "Expéditions dimensionnelles"
-description: "Ton compte à rebours perso de 15 minutes, les destinations du portail et comment t’échapper par une Fracture dimensionnelle."
+description: "Comment marche le portail : le jour et la nuit, où il t’emmène, tes 15 minutes personnelles et comment rentrer à temps."
 ---
 
-Le portail de ton île t’emmène dans une autre dimension chercher des ressources que le OneBlock ne donne pas. Ces dimensions viennent d’autres mods ; le modpack les inclut.
+Le portail de ton île s’ouvre chaque jour sur une autre dimension. Vas-y chercher les ressources que le OneBlock ne donne pas, puis reviens par ton **portail de retour** avant la fin de ton temps.
 
-## Le jour, la nuit et le portail
+## En bref
 
-Dans le pack, une journée Minecraft dure 20 minutes : 15 minutes de jour, puis 5 minutes de nuit. Le portail de l’île est ouvert le jour et se ferme la nuit. Dormir ne permet pas de sauter la nuit, et `/time set` est désactivé.
+1. **Pars pendant la journée.** Le portail de l’île n’est ouvert que le jour.
+2. **Traverse-le.** Tu arrives sur une petite plateforme à côté de ton portail de retour. Tes **15 minutes** commencent à ton arrivée.
+3. **Explore et récolte.** Le HUD et la Boussole de faille t’indiquent le chemin du retour et ton temps restant.
+4. **Rentre dans ton portail de retour** avant la fin du compte à rebours.
+
+Si tu le rates, tu es piégé jusqu’à ce que tu répares la fracture : voir [S’échapper par la fracture](../fracture-escape/).
+
+## Le jour et la nuit
+
+Une journée complète dure **17 minutes** : **15 minutes de jour**, puis **2 minutes de nuit**.
+
+- **Le jour :** le portail de l’île est ouvert.
+- **La nuit :** le portail de l’île se ferme. Les joueurs déjà partis en expédition ne sont pas concernés : ils gardent leur propre minuteur.
+- **Dormir :** les lits marchent une fois la nuit tombée. Quand la moitié des joueurs de l’Overworld dorment, la nuit est passée et un nouveau jour commence avec une nouvelle destination. Les joueurs AFK, au hub, en expédition ou spectateurs ne comptent pas.
+- Pendant une **lune de sang**, les lits ne marchent pas jusqu’à ce qu’elle se couche.
+
+`/time set` est désactivé. `/dc status` indique le temps qu’il reste avant la nuit ou le jour.
 
 ## Tes 15 minutes
 
-Chaque joueur a **15 minutes** à partir du moment où il franchit le portail. Ce temps est à toi : tes coéquipiers ont le leur. Si tu rentres puis retournes dans la même dimension le même jour, tu repars avec le temps qu’il te restait. Le lendemain, tout repart à zéro.
+- Chaque joueur a **15 minutes** à partir de son arrivée. Ce temps est **à toi** : tes coéquipiers ont le leur.
+- Le minuteur ne tourne que pendant que tu joues. Te déconnecter le met en pause.
+- Si tu rentres puis repars le même jour, tu reprends avec le temps qu’il te restait. Le jour suivant repart de zéro.
+- Tu reçois des alertes à **60 secondes**, **30 secondes** et **10 secondes**. Le HUD passe à l’ambre, à l’orange, puis au rouge.
 
-Le compteur ne tourne que pendant que tu joues. Le HUD et ta Boussole de faille t’indiquent où se trouve ton portail de retour et combien de temps il te reste. Tu reçois une alerte à 5 minutes, à 1 minute et à 10 secondes.
-
-La tombée de la nuit ferme le portail de l’île, mais ceux qui sont déjà en expédition ne sont pas piégés pour autant : ils gardent leur propre temps pour rentrer.
-
-Pendant une expédition, les commandes de téléportation comme `/spawn`, `/home`, `/sethome`, `/back`, `/tpa` et `/warp` sont bloquées jusqu’à ce que tu rentres par ton portail de retour.
+:::caution[Pas de raccourci pour rentrer]
+Pendant une expédition, les commandes de téléportation comme `/spawn`, `/home`, `/back`, `/tpa`, `/warp`, `/rtp`, le home d’équipe et `/hub` sont bloquées. Le portail de retour est le chemin pour rentrer.
+:::
 
 ## Où va le portail
 
-Chaque île a une destination par jour, et jamais la même deux fois de suite quand une autre est disponible. Le message de l’aube et `/dc rotate` donnent la dimension où mène le portail de ton île. Les dimensions débloquées récemment reviennent plus souvent ; les premières reviennent quand même de temps en temps.
+Chaque île a **une destination par jour**, jamais la même deux fois de suite quand une autre est disponible. Le message de l’aube et `/dc status` te disent où ton portail s’ouvre aujourd’hui.
 
-Quand ton chapitre d’agrandissement en cours demande une dimension que tu n’as pas encore visitée, le portail t’y emmène en priorité, au plus un jour sur deux. `/dc status` liste les dimensions qu’il te reste à visiter. Va voir [Agrandissement de l’île](../island-expansion/) pour savoir quelle dimension s’ouvre à quel palier.
+- Le palier de ton île décide des dimensions possibles. Voir le tableau dans [Agrandir l’île](../island-expansion/#nouvelles-dimensions).
+- Les dimensions de tes deux derniers paliers reviennent plus souvent. Les premières reviennent encore de temps en temps.
+- Quand ton chapitre d’agrandissement demande une dimension que tu n’as pas visitée, le portail t’y emmène en priorité, au plus un jour sur deux.
 
-## Si tu rates le portail
+Quand tu entres, le portail cherche un endroit sûr : pas de lave, pas de vide, pas de chute, et tu peux quitter la plateforme à pied. Tu peux voir **Préparation de votre arrivée…** : reste près du portail et repasse dedans quand ton arrivée est prête. Si aucun endroit sûr n’est trouvé, le portail reste fermé et te demande de réessayer : aucun temps n’est consommé.
 
-Ton portail de retour se referme et tu es piégé. Le seul moyen de rentrer, c’est la Fracture dimensionnelle, et des Gardiens de la faille apparaissent autour.
+## Avant de partir
 
-- Chaque gardien lâche 2 Fragments dimensionnels. Une vague contient toujours assez de fragments pour la réparation.
-- La réparation demande 4 fragments aux paliers 0 à 2, 5 aux paliers 3 à 5 et 6 à partir du palier 6. Fais un clic droit sur la fracture avec tes fragments, puis entre dedans.
-- Les gardiens deviennent plus forts, mieux armés et plus nombreux à mesure que ton île grandit : 3 au palier 0, jusqu’à 6 au palier 8.
-- Si des fragments sont perdus (lave, vide), un gardien de secours en apporte 2 de plus, une seule fois, au bout de 3 minutes.
-- Les monstres ordinaires ne lâchent pas de fragments. Tu peux aussi en fabriquer avec du quartz, de l’améthyste et de la pierre lumineuse.
+- Emporte de la nourriture, une arme, une armure et des blocs.
+- Emporte **quelques Fragments dimensionnels** : si tu rates ton portail de retour, ils te permettent de réparer la fracture plus vite.
+- Regarde l’heure. Garde de la marge : certaines dimensions sont grandes et dangereuses.
+- Emporte une **Boussole de faille** (un fragment entouré de 4 lingots de fer). Elle indique ton portail de retour.
 
-Tant que tu es piégé, ni les commandes de téléportation, ni les autres portails, ni la mort ne te ramèneront chez toi. Tomber de l’Aether ne marche pas non plus. Une fois utilisée, la fracture se referme et se change en obsidienne pleureuse.
+## Les dangers sur place
 
-Si l’évasion a l’air buguée, signale-le plutôt que de toucher aux fichiers de ton monde.
+Chaque jour a une **Menace du jour** : morts-vivants, créatures du Nether, ennemis de l’End, monstres arcaniques, bêtes ou un mélange. Loin de ton île, des monstres supplémentaires de ce type peuvent apparaître près de toi, plus forts à mesure que ton île grandit. Ton HUD l’affiche sous **Menace du jour**.
+
+## Si tu meurs en expédition
+
+Tu réapparais sur la plateforme d’arrivée de cette dimension, pas chez toi. Tes objets t’attendent dans ta tombe. Voir [Mort et tombes](../death-and-graves/).
