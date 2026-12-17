@@ -350,7 +350,7 @@
 .dc-copy.is-done { background: #6dffa8; }
 .dc-server-links { display: flex; flex-direction: column; gap: .85rem; }
 
-/* DatHost affiliate banner */
+/* Apex Hosting partner banner */
 .dc-affiliate { max-width: 56rem; margin: calc(clamp(3rem, 7vw, 5rem) * -0.5) auto 0; text-align: center; }
 .dc-affiliate p { margin: 0 0 .7rem; color: var(--dc-muted); font-size: .95rem; }
 .dc-affiliate a { display: block; transition: transform .12s ease, filter .12s ease; }

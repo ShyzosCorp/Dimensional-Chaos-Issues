@@ -10,9 +10,9 @@ Use the same pack version as the server. Teams use Slate Teams, which the modpac
 
 Want to play with others? Join the official server at **play-dc.shyzos.xyz**. The modpack adds it to your server list the first time you start the game, so it shows on the multiplayer screen. If you remove or rename it, it doesn't come back.
 
-The official server is hosted by DatHost. Want your own server? Get one through our affiliate link:
+The official server is hosted by Apex Hosting, our official hosting partner. Want your own server? Get one through our partner link:
 
-[![Official DatHost affiliate](../../assets/media/dathost-affiliate.webp)](https://dathost.com/r/Shyzuu?c=b2366c6f)
+[![Dimensional Chaos × Apex Hosting, official hosting partner](../../assets/media/apex-partner.png)](https://apexhost.gg/Shyzuu)
 
 ## Create a team
 
