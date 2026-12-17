@@ -10,9 +10,9 @@ Utilise la même version du pack que le serveur. Les équipes passent par Slate 
 
 Envie de jouer avec d’autres ? Rejoins le serveur officiel sur **play-dc.shyzos.xyz**. Le modpack l’ajoute à ta liste de serveurs au premier lancement du jeu : il apparaît donc sur l’écran multijoueur. Si tu le supprimes ou le renommes, il ne revient pas.
 
-Le serveur officiel est hébergé par DatHost. Tu veux ton propre serveur ? Passe par notre lien d’affiliation :
+Le serveur officiel est hébergé par Apex Hosting, notre partenaire d’hébergement officiel. Tu veux ton propre serveur ? Passe par notre lien partenaire :
 
-[![Affilié officiel DatHost](../../../assets/media/dathost-affiliate.webp)](https://dathost.com/r/Shyzuu?c=b2366c6f)
+[![Dimensional Chaos × Apex Hosting, partenaire d’hébergement officiel](../../../assets/media/apex-partner.png)](https://apexhost.gg/Shyzuu)
 
 ## Créer une équipe
 

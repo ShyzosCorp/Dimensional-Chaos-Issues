@@ -10,9 +10,9 @@ tableOfContents: false
 
 想和其他玩家一起玩？加入官方服务器 **play-dc.shyzos.xyz** 吧。整合包会在你第一次启动游戏时把它加入服务器列表，所以它会出现在多人游戏界面中。如果你删除或重命名它，它不会再出现。
 
-官方服务器由 DatHost 托管。想要自己的服务器？可以通过我们的推广链接开设：
+官方服务器由我们的官方托管合作伙伴 Apex Hosting 托管。想要自己的服务器？可以通过我们的合作伙伴链接开设：
 
-[![DatHost 官方推广](../../../assets/media/dathost-affiliate.webp)](https://dathost.com/r/Shyzuu?c=b2366c6f)
+[![Dimensional Chaos × Apex Hosting 官方托管合作伙伴](../../../assets/media/apex-partner.png)](https://apexhost.gg/Shyzuu)
 
 ## 创建队伍
 
