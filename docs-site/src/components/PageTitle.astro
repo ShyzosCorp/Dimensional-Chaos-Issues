@@ -1,5 +1,5 @@
 ---
-// Guide pages open with a scene from the trailer behind the title.
+// Guide pages open with a scene from the trailer behind the title, the page summary under it.
 // The homepage (splash template) draws its own hero, so its title is kept for screen readers only.
 import { Image } from 'astro:assets';
 import gateway from '../assets/media/card-gateway.webp';
@@ -9,20 +9,31 @@ import expansion from '../assets/media/card-expansion.webp';
 import trapped from '../assets/media/card-trapped.webp';
 import twilight from '../assets/media/realm-tf.webp';
 import aether from '../assets/media/realm-ae.webp';
+import nether from '../assets/media/realm-nether.webp';
+import end from '../assets/media/realm-end.webp';
+import undergarden from '../assets/media/realm-ug.webp';
+import mining from '../assets/media/realm-mining.webp';
+import otherside from '../assets/media/realm-otherside.webp';
+import { VERSION } from '../version';
 
 const route = Astro.locals.starlightRoute;
-const { title, template } = route.entry.data;
+const { title, template, description } = route.entry.data;
 const locale = route.locale;
 const slug = route.id.replace(/^(fr|zh-cn)(\/|$)/, '');
 
 const covers: Record<string, ImageMetadata> = {
-  installation: twilight,
   'getting-started': gateway,
+  installation: twilight,
   'oneblock-progression': oneblock,
   'dimensional-expeditions': expedition,
+  'fracture-escape': trapped,
+  'death-and-graves': nether,
   'island-expansion': expansion,
   multiplayer: aether,
-  troubleshooting: trapped,
+  'hub-and-rewards': end,
+  commands: mining,
+  faq: undergarden,
+  troubleshooting: otherside,
 };
 const eyebrow = { fr: 'Guide du joueur', 'zh-cn': '玩家指南' }[locale ?? ''] ?? 'Player guide';
 const cover = covers[slug];
@@ -34,12 +45,13 @@ const cover = covers[slug];
   <div class:list={['dc-title', { 'dc-title--cover': cover }]}>
     {cover && (
       <div class="dc-title-cover" aria-hidden="true">
-        <Image src={cover} alt="" widths={[480, 800]} sizes="(min-width: 72rem) 50rem, 100vw" loading="eager" />
+        <Image src={cover} alt="" widths={[480, 800]} sizes="(min-width: 72rem) 48rem, 100vw" loading="eager" fetchpriority="high" />
       </div>
     )}
     <div class="dc-title-text">
-      <p class="dc-eyebrow"><span class="dc-eyebrow-dot" aria-hidden="true"></span>{eyebrow} · 1.1.5 Beta</p>
+      <p class="dc-eyebrow"><span class="dc-eyebrow-dot" aria-hidden="true"></span>{eyebrow} · {VERSION}</p>
       <h1 id="_top">{title}</h1>
+      {description && <p class="dc-title-lead">{description}</p>}
     </div>
   </div>
 )}
