@@ -114,7 +114,7 @@ Yes, once: joining resets your inventory, Ender Chest, XP and unrecovered graves
 <details>
 <summary>Can other players break my island?</summary>
 
-No. Another team can't break, place, open or pick up anything on your island square. Claim your chunks with Slate Teams to protect your animals too.
+No. Another team can't break, place, open or pick up anything on your island square. Your animals and villagers are protected from them too.
 
 </details>
 
@@ -123,7 +123,7 @@ No. Another team can't break, place, open or pick up anything on your island squ
 <details>
 <summary>The server refuses me with a version message.</summary>
 
-Your Dimensional Chaos version must be exactly the server's (1.1.7.1). Update the modpack in the CurseForge App.
+Your Dimensional Chaos version must be exactly the server's (1.1.7.2). Update the modpack in the CurseForge App.
 
 </details>
 

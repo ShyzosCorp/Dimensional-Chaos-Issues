@@ -10,7 +10,7 @@ You can play alone, with friends on a shared island, or on the official server w
 
 Join **play-dc.shyzos.xyz**. The modpack adds it to your server list the first time you start the game. If you removed it, add it again yourself in **Multiplayer > Add Server**.
 
-- Use the **same Dimensional Chaos version** as the server (1.1.7.1). Otherwise the server refuses the connection and tells you why.
+- Use the **same Dimensional Chaos version** as the server (1.1.7.2). Otherwise the server refuses the connection and tells you why.
 - The first time you join, you arrive at the **hub**. Use the compass or the **Play** portal to go to your island. See [Hub and rewards](../hub-and-rewards/).
 - `/discord` gives you an invite to the Dimensional Chaos Discord.
 
@@ -61,7 +61,7 @@ Each island square belongs to its team, or to its solo player, claimed or not. O
 Bullets and explosions caused by a player don't damage islands where that player can't build. You can claim chunks with Slate Teams in the Overworld, only next to your own island square.
 
 :::tip
-On the parts of your island you haven't claimed, animals can still be hurt with arrows, bullets or fire from outside. Claim your island's chunks with Slate Teams to protect them.
+Your animals and villagers are safe from other teams' swords, arrows, tridents, bullets and harming potions, even on the parts of your island you haven't claimed. Fire and lava can still hurt them, so keep both away from your pens.
 :::
 
 ## Leave, remove or hand over

@@ -114,7 +114,7 @@ description: "新玩家最常问的问题的简短回答：传送门、计时、
 <details>
 <summary>其他玩家能破坏我的岛屿吗？</summary>
 
-不能。其他队伍无法在你的岛屿方格上破坏、放置、打开或捡起任何东西。用 Slate Teams 认领区块还能保护你的动物。
+不能。其他队伍无法在你的岛屿方格上破坏、放置、打开或捡起任何东西。你的动物和村民同样受到保护。
 
 </details>
 
@@ -123,7 +123,7 @@ description: "新玩家最常问的问题的简短回答：传送门、计时、
 <details>
 <summary>服务器以版本不符为由拒绝我。</summary>
 
-你的 Dimensional Chaos 版本必须与服务器完全相同（1.1.7.1）。请在 CurseForge 应用中更新整合包。
+你的 Dimensional Chaos 版本必须与服务器完全相同（1.1.7.2）。请在 CurseForge 应用中更新整合包。
 
 </details>
 

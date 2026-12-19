@@ -14,7 +14,7 @@ tableOfContents: true
 
 ## 无法加入服务器
 
-- **版本提示：** 你的 Dimensional Chaos 版本必须与服务器完全相同（1.1.7.1）。请更新整合包。
+- **版本提示：** 你的 Dimensional Chaos 版本必须与服务器完全相同（1.1.7.2）。请更新整合包。
 - **服务器不在列表中：** 在 **多人游戏 > 添加服务器** 中添加 `play-dc.shyzos.xyz`。
 
 ## OneBlock 挖不动或不掉落

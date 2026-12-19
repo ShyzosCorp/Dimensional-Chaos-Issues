@@ -114,7 +114,7 @@ Oui, une fois : rejoindre réinitialise ton inventaire, ton coffre de l’Ender,
 <details>
 <summary>Les autres joueurs peuvent-ils casser mon île ?</summary>
 
-Non. Une autre équipe ne peut rien casser, poser, ouvrir ni ramasser sur ton carré d’île. Revendique tes chunks avec Slate Teams pour protéger aussi tes animaux.
+Non. Une autre équipe ne peut rien casser, poser, ouvrir ni ramasser sur ton carré d’île. Tes animaux et tes villageois sont protégés eux aussi.
 
 </details>
 
@@ -123,7 +123,7 @@ Non. Une autre équipe ne peut rien casser, poser, ouvrir ni ramasser sur ton ca
 <details>
 <summary>Le serveur me refuse avec un message de version.</summary>
 
-Ta version de Dimensional Chaos doit être exactement celle du serveur (1.1.7.1). Mets le modpack à jour dans l’app CurseForge.
+Ta version de Dimensional Chaos doit être exactement celle du serveur (1.1.7.2). Mets le modpack à jour dans l’app CurseForge.
 
 </details>
 

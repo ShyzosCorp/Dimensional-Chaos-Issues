@@ -14,7 +14,7 @@ Trouve ton problème ci-dessous. Si rien n’aide, [signale-le](#toujours-bloqu�
 
 ## Je n’arrive pas à rejoindre le serveur
 
-- **Message de version :** ta version de Dimensional Chaos doit être exactement celle du serveur (1.1.7.1). Mets le modpack à jour.
+- **Message de version :** ta version de Dimensional Chaos doit être exactement celle du serveur (1.1.7.2). Mets le modpack à jour.
 - **Serveur absent de la liste :** ajoute `play-dc.shyzos.xyz` dans **Multijoueur > Ajouter un serveur**.
 
 ## Le OneBlock ne se casse pas ou ne donne rien
