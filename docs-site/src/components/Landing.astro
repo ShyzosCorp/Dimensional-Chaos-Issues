@@ -24,6 +24,7 @@ import iFracture from '../assets/media/item-active-fracture.webp';
 import iFragment from '../assets/media/item-fragment.webp';
 import iCompass from '../assets/media/item-compass.webp';
 import apex from '../assets/media/apex-partner.png';
+import logo from '../assets/logo.webp';
 
 interface Props { lang: 'en' | 'fr' | 'zh-cn' }
 const { lang } = Astro.props;
@@ -226,8 +227,7 @@ const groupIcons = [iGateway, iReturn, iCompass, iFragment];
   <section class="dc-hero">
     <div class="dc-hero-copy">
       <p class="dc-chip"><span class="dc-eyebrow-dot" aria-hidden="true"></span>{T.eyebrow}</p>
-      <p class="dc-wordmark" aria-hidden="true"><span>Dimensional</span> <span>Chaos</span></p>
-      <p class="dc-wordmark-sub" aria-hidden="true">OneBlock</p>
+      <Image class="dc-logo" src={logo} alt="" widths={[480, 960, 1600]} sizes="(min-width: 60rem) 34rem, 90vw" loading="eager" />
       <p class="dc-hero-tagline">{T.tagline}</p>
       <div class="dc-actions">
         <a class="dc-btn dc-btn--primary" href="./getting-started/">{T.start}<span aria-hidden="true">→</span></a>

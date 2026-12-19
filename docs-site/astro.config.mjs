@@ -16,8 +16,8 @@ export default defineConfig({
         fr: { label: 'Français', lang: 'fr' },
         'zh-cn': { label: '简体中文', lang: 'zh-CN' },
       },
-      favicon: '/favicon.svg',
-      logo: { src: './src/assets/mark.svg', replacesTitle: false },
+      favicon: '/favicon.png',
+      logo: { src: './src/assets/mark.png', replacesTitle: false },
       customCss: [
         '@fontsource-variable/outfit/wght.css',
         '@fontsource/pixelify-sans/500.css',
