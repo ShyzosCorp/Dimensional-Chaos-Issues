@@ -109,29 +109,7 @@
 }
 @keyframes dc-twinkle { from { opacity: .15; } to { opacity: .6; } }
 .dc-hero .dc-chip { background: rgb(20 12 44 / 0.6); border-color: rgb(210 180 255 / 0.3); color: #e2cdff; }
-.dc-wordmark {
-  margin: 1.3rem 0 0;
-  font-family: var(--dc-display);
-  font-size: clamp(2.6rem, 6vw, 5.2rem);
-  font-weight: 900;
-  line-height: .95;
-  letter-spacing: -.035em;
-  background: linear-gradient(100deg, #d9b8ff 0%, #ffffff 45%, #8ff1ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 30px rgb(176 92 255 / 0.35));
-}
-.dc-wordmark span { display: block; white-space: nowrap; }
-.dc-wordmark-sub {
-  margin: .9rem 0 0;
-  font-family: var(--dc-pixel);
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  font-weight: 500;
-  letter-spacing: .55em;
-  text-transform: uppercase;
-  color: #cfb4ff;
-}
+.dc-logo { display: block; width: min(100%, 34rem); height: auto; margin: 1.1rem 0 0; filter: drop-shadow(0 18px 48px rgb(139 92 255 / 0.35)); }
 .dc-hero-tagline { max-width: 34rem; margin: 1.4rem 0 2rem; font-size: clamp(1.05rem, 1.5vw, 1.18rem); line-height: 1.7; color: #d8cdee; text-wrap: pretty; }
 .dc-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
 .dc-hero .dc-btn--ghost { border-color: rgb(210 180 255 / 0.3); background: rgb(20 12 44 / 0.55); color: #ffffff; }
@@ -452,7 +430,6 @@
   .dc-realms { gap: .7rem; }
   .dc-realm-label { flex-direction: column; align-items: flex-start; gap: .35rem; padding: 1.8rem .7rem .65rem; }
   .dc-realm-label strong { font-size: .9rem; }
-  .dc-wordmark-sub { letter-spacing: .4em; }
   .dc-actions .dc-btn { flex: 1 1 100%; }
   .dc-sos { min-height: 0; }
   .dc-sos::before { background: linear-gradient(180deg, rgb(14 4 22 / 0.75), rgb(14 4 22 / 0.95)); }
