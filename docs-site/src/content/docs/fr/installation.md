@@ -1,6 +1,6 @@
 ---
 title: "Installation"
-description: "Installe le modpack OneBlock en quelques clics, ou ajoute le mod Dimensional Chaos à ton propre pack NeoForge. Ce qu’il te faut pour la 1.1.7.1."
+description: "Installe le modpack OneBlock en quelques clics, ou ajoute le mod Dimensional Chaos à ton propre pack NeoForge. Ce qu’il te faut pour la 1.1.7.2."
 ---
 
 Le plus simple pour jouer, c’est le modpack **Dimensional Chaos – OneBlock**. Il installe tout pour toi : NeoForge, le mod, les autres mods, le livre de quêtes et les réglages.
@@ -27,7 +27,7 @@ Sauvegarde tes mondes avant de mettre le pack à jour. Garde un profil dédié a
 
 ## Rejoindre le serveur officiel
 
-Le modpack ajoute le serveur officiel, **play-dc.shyzos.xyz**, à ta liste de serveurs au premier lancement. Ta version de Dimensional Chaos doit être **exactement** celle du serveur (1.1.7.1), sinon le serveur refuse la connexion avec un message. Voir [Équipes et multijoueur](../multiplayer/).
+Le modpack ajoute le serveur officiel, **play-dc.shyzos.xyz**, à ta liste de serveurs au premier lancement. Ta version de Dimensional Chaos doit être **exactement** celle du serveur (1.1.7.2), sinon le serveur refuse la connexion avec un message. Voir [Équipes et multijoueur](../multiplayer/).
 
 ## Le mod dans ton propre pack
 

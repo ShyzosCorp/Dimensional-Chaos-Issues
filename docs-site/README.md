@@ -1,6 +1,6 @@
 # Documentation site
 
-Astro Starlight serves the homepage and twelve guides in English, French and Simplified Chinese. Gameplay information is checked against **1.1.7.1**; the version shown on the pages comes from `src/version.ts`. Check a newer release before updating those claims.
+Astro Starlight serves the homepage and twelve guides in English, French and Simplified Chinese. Gameplay information is checked against **1.1.7.2**; the version shown on the pages comes from `src/version.ts`. Check a newer release before updating those claims.
 
 The guides are written for new players: short steps, one topic per page, and a [FAQ](src/content/docs/faq.md). The sidebar groups them as Start here (your first hour, installation), Your island, Expeditions (including the fracture escape and graves), Playing together and Help (FAQ, commands, troubleshooting).
 

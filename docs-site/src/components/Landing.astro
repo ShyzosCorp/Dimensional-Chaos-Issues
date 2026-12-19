@@ -1,23 +1,25 @@
 ---
-// Homepage for each language: hero, the beginner path, help when trapped, every guide,
-// the dimensions, the mod's items and the official server with its hosting partner.
+// Homepage for each language: a real starting island, the beginner path, the way out when
+// trapped, every guide, the dimensions, the mod's items and the official server.
+// The pictures in assets/scenes are frames of the game (trailer shoot of 25/11/2026).
 import { Image } from 'astro:assets';
 import '../styles/landing.css';
-import { VERSION_LABEL } from '../version';
-import island from '../assets/media/hero-island.webp';
-import gateway from '../assets/media/card-gateway.webp';
-import oneblock from '../assets/media/card-oneblock.webp';
-import expedition from '../assets/media/card-expedition.webp';
+import { VERSION } from '../version';
+import island from '../assets/scenes/reveal.webp';
+import phase from '../assets/scenes/phase-1.webp';
+import laterPhase from '../assets/scenes/phase-5.webp';
+import arrival from '../assets/scenes/arrival.webp';
+import trapped from '../assets/scenes/repair.webp';
+import hub from '../assets/scenes/hub2.webp';
 import expansion from '../assets/media/card-expansion.webp';
-import trapped from '../assets/media/card-trapped.webp';
-import rTf from '../assets/media/realm-tf.webp';
-import rAe from '../assets/media/realm-ae.webp';
-import rNether from '../assets/media/realm-nether.webp';
-import rUg from '../assets/media/realm-ug.webp';
+import rTf from '../assets/scenes/twilight.webp';
+import rAe from '../assets/scenes/aether.webp';
+import rNether from '../assets/scenes/nether.webp';
+import rUg from '../assets/scenes/undergarden.webp';
 import rMining from '../assets/media/realm-mining.webp';
-import rEnd from '../assets/media/realm-end.webp';
-import rOther from '../assets/media/realm-other.webp';
-import rOtherside from '../assets/media/realm-otherside.webp';
+import rEnd from '../assets/scenes/end.webp';
+import rOther from '../assets/scenes/other.webp';
+import rOtherside from '../assets/scenes/otherside.webp';
 import iGateway from '../assets/media/item-gateway.webp';
 import iReturn from '../assets/media/item-return-gateway.webp';
 import iFracture from '../assets/media/item-active-fracture.webp';
@@ -38,11 +40,9 @@ const APEX = 'https://apexhost.gg/Shyzuu';
 type Guide = [slug: string, title: string, text: string];
 const T = {
   en: {
-    eyebrow: `Player guides · ${VERSION_LABEL}`,
     tagline: 'Start on a single block in the void. Mine it, grow your island, and travel through the gateway to other dimensions, as long as you come back in time.',
-    meta: ['Minecraft 1.21.1', 'NeoForge', 'Solo & multiplayer'],
-    start: 'New here? Start with your first hour', install: 'Install the pack',
-    pathEyebrow: 'Start here', pathTitle: 'Your path, step by step',
+    start: 'Start your first hour', install: 'Install the pack',
+    pathTitle: 'Your path, step by step',
     pathText: 'New to Dimensional Chaos? Follow these five steps in order. Each one links to the guide that explains it.',
     path: [
       ['installation', 'Install', 'Get the modpack from the CurseForge App, or join the official server.'],
@@ -51,10 +51,10 @@ const T = {
       ['dimensional-expeditions', 'Go on an expedition', '15 minutes in another dimension. Come back through your return gateway.'],
       ['island-expansion', 'Expand your island', 'Finish a quest chapter to push your border and unlock new dimensions.'],
     ] as Guide[],
-    sosEyebrow: 'Stuck?', sosTitle: 'Trapped in a dimension?',
+    sosTitle: 'Trapped in a dimension?',
     sosText: 'Your return gateway closed? Don’t panic: there is always a way home. Fight the Rift Guardians, collect Dimensional Fragments and repair the fracture.',
     sosCta: 'How to escape', sosAlt: 'What happens to my items when I die?',
-    guidesEyebrow: 'All guides', guidesTitle: 'Find what you need',
+    guidesTitle: 'Find what you need',
     groups: [
       ['The basics', [
         ['getting-started', 'Your first hour', 'From a single block to your first expedition.'],
@@ -77,11 +77,11 @@ const T = {
         ['troubleshooting', 'Troubleshooting', 'Crashes, missing drops, and how to report a bug.'],
       ]],
     ] as [string, Guide[]][],
-    realmsEyebrow: 'The gateway', realmsTitle: 'Eight dimensions to explore',
+    realmsTitle: 'Eight dimensions to explore',
     realmsText: 'Each island tier unlocks new destinations. Your gateway opens on one of them each day.',
     tier: 'Tier',
     realms: ['Twilight Forest', 'The Aether', 'The Nether', 'The Undergarden', 'Mining World', 'The End', 'The Other', 'The Otherside'],
-    itemsEyebrow: 'The mod', itemsTitle: 'Five items to know',
+    itemsTitle: 'Five items to know',
     items: [
       ['Permanent Dimensional Gateway', 'On your island. Opens on a new dimension each day.'],
       ['Expedition Return Gateway', 'Your way home. Open for 15 minutes from your arrival.'],
@@ -89,19 +89,17 @@ const T = {
       ['Dimensional Fragment', 'Repairs the fracture. Dropped by Rift Guardians, or crafted.'],
       ['Rift Compass', 'Points to your return gateway, or to the fracture.'],
     ],
-    serverEyebrow: 'Play together', serverTitle: 'Join the official server',
+    serverTitle: 'Join the official server',
     serverText: 'The modpack adds it to your server list the first time you start the game. You can also add it yourself:',
     hosting: 'The official server is hosted by Apex Hosting, our official hosting partner. Want your own server? Get one through our partner link.', hostingAlt: 'Dimensional Chaos × Apex Hosting, official hosting partner: host your server with Apex Hosting',
     copy: 'Copy', copied: 'Copied',
     links: ['The mod on CurseForge', 'The modpack on CurseForge', 'Report a bug'],
-    note: `Up to date for ${VERSION_LABEL}. Worlds created with an older version keep some of their old settings, such as their OneBlock phases.`,
+    note: `Up to date for ${VERSION}. Worlds created with an older version keep some of their old settings, such as their OneBlock phases.`,
   },
   fr: {
-    eyebrow: `Guides du joueur · ${VERSION_LABEL}`,
-    tagline: 'Tu commences sur un seul bloc au milieu du vide. Mine-le, agrandis ton île et voyage par le portail vers d’autres dimensions, à condition de rentrer à temps.',
-    meta: ['Minecraft 1.21.1', 'NeoForge', 'Solo et multijoueur'],
-    start: 'Nouveau ? Commence par ta première heure', install: 'Installer le pack',
-    pathEyebrow: 'Pour commencer', pathTitle: 'Ton parcours, étape par étape',
+    tagline: 'Tu commences sur un seul bloc au milieu du vide. Mine‑le, agrandis ton île et voyage par le portail vers d’autres dimensions, à condition de rentrer à temps.',
+    start: 'Commencer ta première heure', install: 'Installer le pack',
+    pathTitle: 'Ton parcours, étape par étape',
     pathText: 'Tu découvres Dimensional Chaos ? Suis ces cinq étapes dans l’ordre. Chacune renvoie au guide qui l’explique.',
     path: [
       ['installation', 'Installer', 'Prends le modpack dans l’app CurseForge, ou rejoins le serveur officiel.'],
@@ -110,10 +108,10 @@ const T = {
       ['dimensional-expeditions', 'Partir en expédition', '15 minutes dans une autre dimension. Rentre par ton portail de retour.'],
       ['island-expansion', 'Agrandir ton île', 'Termine un chapitre de quêtes pour repousser ta bordure et débloquer des dimensions.'],
     ] as Guide[],
-    sosEyebrow: 'Coincé ?', sosTitle: 'Bloqué dans une dimension ?',
+    sosTitle: 'Bloqué dans une dimension ?',
     sosText: 'Ton portail de retour s’est fermé ? Pas de panique : il y a toujours un chemin pour rentrer. Bats les Gardiens de la faille, récupère des Fragments dimensionnels et répare la fracture.',
-    sosCta: 'Comment s’échapper', sosAlt: 'Que deviennent mes objets si je meurs ?',
-    guidesEyebrow: 'Tous les guides', guidesTitle: 'Trouve ce qu’il te faut',
+    sosCta: 'Comment s’échapper', sosAlt: 'Que deviennent mes objets si je meurs ?',
+    guidesTitle: 'Trouve ce qu’il te faut',
     groups: [
       ['Les bases', [
         ['getting-started', 'Ta première heure', 'D’un seul bloc à ta première expédition.'],
@@ -136,11 +134,11 @@ const T = {
         ['troubleshooting', 'Dépannage', 'Plantages, drops manquants et signaler un bug.'],
       ]],
     ] as [string, Guide[]][],
-    realmsEyebrow: 'Le portail', realmsTitle: 'Huit dimensions à explorer',
+    realmsTitle: 'Huit dimensions à explorer',
     realmsText: 'Chaque palier d’île débloque de nouvelles destinations. Ton portail s’ouvre sur l’une d’elles chaque jour.',
     tier: 'Palier',
     realms: ['Forêt du Crépuscule', 'L’Aether', 'Le Nether', 'L’Undergarden', 'Le Monde de minage', 'L’End', 'L’Autre Monde', 'L’Autre Côté'],
-    itemsEyebrow: 'Le mod', itemsTitle: 'Cinq objets à connaître',
+    itemsTitle: 'Cinq objets à connaître',
     items: [
       ['Portail dimensionnel permanent', 'Sur ton île. Il s’ouvre sur une nouvelle dimension chaque jour.'],
       ['Portail de retour d’expédition', 'Ton chemin du retour. Ouvert 15 minutes à partir de ton arrivée.'],
@@ -148,19 +146,17 @@ const T = {
       ['Fragment dimensionnel', 'Répare la fracture. Lâché par les Gardiens de la faille, ou fabriqué.'],
       ['Boussole de faille', 'Indique ton portail de retour, ou la fracture.'],
     ],
-    serverEyebrow: 'Jouer ensemble', serverTitle: 'Rejoins le serveur officiel',
+    serverTitle: 'Rejoins le serveur officiel',
     serverText: 'Le modpack l’ajoute à ta liste de serveurs au premier lancement du jeu. Tu peux aussi l’ajouter toi-même :',
     hosting: 'Le serveur officiel est hébergé par Apex Hosting, notre partenaire d’hébergement officiel. Tu veux ton propre serveur ? Passe par notre lien partenaire.', hostingAlt: 'Dimensional Chaos × Apex Hosting, partenaire d’hébergement officiel : héberge ton serveur chez Apex Hosting',
     copy: 'Copier', copied: 'Copié',
     links: ['Le mod sur CurseForge', 'Le modpack sur CurseForge', 'Signaler un bug'],
-    note: `À jour pour la ${VERSION_LABEL}. Les mondes créés avec une version plus ancienne gardent certains de leurs anciens réglages, comme leurs phases de OneBlock.`,
+    note: `À jour pour la ${VERSION}. Les mondes créés avec une version plus ancienne gardent certains de leurs anciens réglages, comme leurs phases de OneBlock.`,
   },
   'zh-cn': {
-    eyebrow: `玩家指南 · ${VERSION_LABEL}`,
     tagline: '你从虚空中的一个方块起步。挖掘它，扩大你的岛屿，穿过传送门前往其他维度——只要你能按时回来。',
-    meta: ['Minecraft 1.21.1', 'NeoForge', '单人与多人'],
-    start: '新玩家？从第一个小时开始', install: '安装整合包',
-    pathEyebrow: '从这里开始', pathTitle: '一步一步来',
+    start: '开始第一个小时', install: '安装整合包',
+    pathTitle: '一步一步来',
     pathText: '第一次玩 Dimensional Chaos？按顺序完成这五步，每一步都链接到对应的指南。',
     path: [
       ['installation', '安装', '在 CurseForge 应用中安装整合包，或加入官方服务器。'],
@@ -169,10 +165,10 @@ const T = {
       ['dimensional-expeditions', '开始远征', '在另一个维度停留 15 分钟，再通过归途传送门回家。'],
       ['island-expansion', '扩展岛屿', '完成任务章节，扩大边界并解锁新维度。'],
     ] as Guide[],
-    sosEyebrow: '被困了？', sosTitle: '困在其他维度？',
+    sosTitle: '困在其他维度？',
     sosText: '归途传送门关闭了？别慌，总有回家的路。击败裂隙守卫，收集维度碎片，修复裂隙。',
     sosCta: '如何逃脱', sosAlt: '死亡后我的物品会怎样？',
-    guidesEyebrow: '全部指南', guidesTitle: '找到你需要的内容',
+    guidesTitle: '找到你需要的内容',
     groups: [
       ['基础', [
         ['getting-started', '第一个小时', '从一个方块到第一次远征。'],
@@ -195,11 +191,11 @@ const T = {
         ['troubleshooting', '故障排除', '崩溃、掉落物丢失，以及如何报告 bug。'],
       ]],
     ] as [string, Guide[]][],
-    realmsEyebrow: '传送门', realmsTitle: '八个维度等你探索',
+    realmsTitle: '八个维度等你探索',
     realmsText: '每个岛屿等级都会解锁新的目的地。传送门每天通往其中一个。',
     tier: '等级',
     realms: ['暮色森林', '天境', '下界', '幽暗地底', '采矿世界', '末地', '异界', '彼方'],
-    itemsEyebrow: '模组', itemsTitle: '需要认识的五件物品',
+    itemsTitle: '需要认识的五件物品',
     items: [
       ['永久维度传送门', '位于你的岛上，每天通往一个新的维度。'],
       ['远征归途传送门', '回家的路。从你抵达起开放 15 分钟。'],
@@ -207,43 +203,38 @@ const T = {
       ['维度碎片', '用来修复裂隙。由裂隙守卫掉落，也可以合成。'],
       ['裂隙罗盘', '指向你的归途传送门或裂隙。'],
     ],
-    serverEyebrow: '一起游玩', serverTitle: '加入官方服务器',
+    serverTitle: '加入官方服务器',
     serverText: '整合包会在你第一次启动游戏时把它加入服务器列表。你也可以手动添加：',
     hosting: '官方服务器由我们的官方托管合作伙伴 Apex Hosting 托管。想要自己的服务器？可以通过我们的合作伙伴链接开设。', hostingAlt: 'Dimensional Chaos × Apex Hosting 官方托管合作伙伴：在 Apex Hosting 上开设你的服务器',
     copy: '复制', copied: '已复制',
     links: ['CurseForge 上的模组', 'CurseForge 上的整合包', '报告 bug'],
-    note: `内容已更新至 ${VERSION_LABEL}。用旧版本创建的世界会保留部分旧设置，例如 OneBlock 阶段。`,
+    note: `内容已更新至 ${VERSION}。用旧版本创建的世界会保留部分旧设置，例如 OneBlock 阶段。`,
   },
 }[lang];
 
-const pathImages = [rTf, gateway, oneblock, expedition, expansion];
+const pathImages = [hub, phase, laterPhase, arrival, expansion];
 const realmImages = [rTf, rAe, rNether, rUg, rMining, rEnd, rOther, rOtherside];
 const realmTiers = [0, 1, 2, 4, 5, 6, 6, 7];
 const itemImages = [iGateway, iReturn, iFracture, iFragment, iCompass];
-const groupIcons = [iGateway, iReturn, iCompass, iFragment];
 ---
 
 <div class="dc-landing not-content">
   <section class="dc-hero">
-    <div class="dc-hero-copy">
-      <p class="dc-chip"><span class="dc-eyebrow-dot" aria-hidden="true"></span>{T.eyebrow}</p>
-      <Image class="dc-logo" src={logo} alt="" widths={[480, 960, 1600]} sizes="(min-width: 60rem) 34rem, 90vw" loading="eager" />
-      <p class="dc-hero-tagline">{T.tagline}</p>
-      <div class="dc-actions">
-        <a class="dc-btn dc-btn--primary" href="./getting-started/">{T.start}<span aria-hidden="true">→</span></a>
-        <a class="dc-btn dc-btn--ghost" href="./installation/">{T.install}</a>
+    <Image class="dc-bg" src={island} alt="" widths={[800, 1280]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="dc-in">
+      <div class="dc-hero-copy">
+        <Image class="dc-logo" src={logo} alt="" widths={[480, 960, 1600]} sizes="(min-width: 60rem) 34rem, 90vw" loading="eager" />
+        <p class="dc-hero-tagline">{T.tagline}</p>
+        <div class="dc-actions">
+          <a class="dc-btn dc-btn--primary" href="./getting-started/">{T.start}</a>
+          <a class="dc-btn" href="./installation/">{T.install}</a>
+        </div>
       </div>
-      <ul class="dc-meta">{T.meta.map((m) => <li>{m}</li>)}</ul>
-    </div>
-    <div class="dc-hero-art" aria-hidden="true">
-      <div class="dc-hero-glow"></div>
-      <Image class="dc-hero-island" src={island} alt="" widths={[450, 900]} sizes="(min-width: 60rem) 30rem, 80vw" loading="eager" fetchpriority="high" />
     </div>
   </section>
 
-  <section class="dc-section" aria-labelledby="dc-path">
+  <section class="dc-in dc-start" aria-labelledby="dc-path">
     <header class="dc-section-head">
-      <p class="dc-kicker">{T.pathEyebrow}</p>
       <h2 id="dc-path">{T.pathTitle}</h2>
       <p>{T.pathText}</p>
     </header>
@@ -251,10 +242,8 @@ const groupIcons = [iGateway, iReturn, iCompass, iFragment];
       {T.path.map(([slug, title, text], i) => (
         <li>
           <a class="dc-step" href={`./${slug}/`}>
-            <span class="dc-step-media">
-              <Image src={pathImages[i]} alt="" widths={[320, 640]} sizes="(min-width: 72rem) 14rem, (min-width: 40rem) 45vw, 100vw" />
-              <span class="dc-step-n" aria-hidden="true">{i + 1}</span>
-            </span>
+            <span class="dc-step-n" aria-hidden="true">{i + 1}</span>
+            <Image src={pathImages[i]} alt="" widths={[240, 480]} sizes="(min-width: 40rem) 13rem, 7rem" />
             <span class="dc-step-body"><strong>{title}</strong>{' '}<span>{text}</span></span>
           </a>
         </li>
@@ -263,27 +252,27 @@ const groupIcons = [iGateway, iReturn, iCompass, iFragment];
   </section>
 
   <section class="dc-sos" aria-labelledby="dc-sos">
-    <Image class="dc-sos-bg" src={trapped} alt="" widths={[640, 800]} sizes="100vw" />
-    <div class="dc-sos-copy">
-      <p class="dc-kicker dc-kicker--rose">{T.sosEyebrow}</p>
-      <h2 id="dc-sos">{T.sosTitle}</h2>
-      <p>{T.sosText}</p>
-      <div class="dc-actions">
-        <a class="dc-btn dc-btn--rose" href="./fracture-escape/">{T.sosCta}<span aria-hidden="true">→</span></a>
-        <a class="dc-btn dc-btn--ghost" href="./death-and-graves/">{T.sosAlt}</a>
+    <Image class="dc-bg" src={trapped} alt="" widths={[800, 1600]} sizes="100vw" />
+    <div class="dc-in">
+      <div class="dc-sos-copy">
+        <h2 id="dc-sos">{T.sosTitle}</h2>
+        <p>{T.sosText}</p>
+        <div class="dc-actions">
+          <a class="dc-btn dc-btn--primary" href="./fracture-escape/">{T.sosCta}</a>
+          <a class="dc-btn" href="./death-and-graves/">{T.sosAlt}</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="dc-section" aria-labelledby="dc-guides">
+  <section class="dc-in" aria-labelledby="dc-guides">
     <header class="dc-section-head">
-      <p class="dc-kicker">{T.guidesEyebrow}</p>
       <h2 id="dc-guides">{T.guidesTitle}</h2>
     </header>
     <div class="dc-groups">
-      {T.groups.map(([label, guides], g) => (
+      {T.groups.map(([label, guides]) => (
         <section class="dc-group">
-          <h3><Image src={groupIcons[g]} alt="" width={40} height={40} />{label}</h3>
+          <h3>{label}</h3>
           <ul>
             {guides.map(([slug, title, text]) => (
               <li>
@@ -299,63 +288,61 @@ const groupIcons = [iGateway, iReturn, iCompass, iFragment];
     </div>
   </section>
 
-  <section class="dc-section" aria-labelledby="dc-realms">
+  <section class="dc-in" aria-labelledby="dc-items">
     <header class="dc-section-head">
-      <p class="dc-kicker">{T.realmsEyebrow}</p>
-      <h2 id="dc-realms">{T.realmsTitle}</h2>
-      <p>{T.realmsText}</p>
-    </header>
-    <ul class="dc-realms">
-      {T.realms.map((name, i) => (
-        <li class="dc-realm">
-          <Image src={realmImages[i]} alt="" widths={[400, 800]} sizes="(min-width: 72rem) 18rem, (min-width: 40rem) 45vw, 100vw" />
-          <span class="dc-realm-label"><strong>{name}</strong>{' '}<span class="dc-tier">{T.tier} {realmTiers[i]}</span></span>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="dc-section" aria-labelledby="dc-items">
-    <header class="dc-section-head">
-      <p class="dc-kicker">{T.itemsEyebrow}</p>
       <h2 id="dc-items">{T.itemsTitle}</h2>
     </header>
     <ul class="dc-items">
       {T.items.map(([name, text], i) => (
         <li class="dc-item">
-          <span class="dc-item-icon"><Image src={itemImages[i]} alt="" width={96} height={96} /></span>
-          <strong>{name}</strong>{' '}
-          <span>{text}</span>
+          <span class="dc-slot"><Image src={itemImages[i]} alt="" width={96} height={96} /></span>
+          <span><strong>{name}</strong>{' '}<span>{text}</span></span>
         </li>
       ))}
     </ul>
   </section>
 
+  <section class="dc-in" aria-labelledby="dc-realms">
+    <header class="dc-section-head">
+      <h2 id="dc-realms">{T.realmsTitle}</h2>
+      <p>{T.realmsText} <a href="./island-expansion/">{T.groups[0][1][2][1]}</a></p>
+    </header>
+    <ol class="dc-realms">
+      {T.realms.map((name, i) => (
+        <li>
+          <Image src={realmImages[i]} alt="" widths={[400, 800]} sizes="(min-width: 60rem) 18rem, 48vw" />
+          <strong>{name}</strong>{' '}<span>{T.tier} {realmTiers[i]}</span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
   <section class="dc-server" aria-labelledby="dc-server">
-    <div class="dc-server-copy">
-      <p class="dc-kicker dc-kicker--cyan">{T.serverEyebrow}</p>
-      <h2 id="dc-server">{T.serverTitle}</h2>
-      <p>{T.serverText}</p>
-      <div class="dc-address">
-        <code>{SERVER}</code>
-        <button type="button" class="dc-copy" data-copy={SERVER} data-done={T.copied}>{T.copy}</button>
+    <Image class="dc-bg" src={hub} alt="" widths={[800, 1600]} sizes="100vw" />
+    <div class="dc-in">
+      <div class="dc-server-copy">
+        <h2 id="dc-server">{T.serverTitle}</h2>
+        <p>{T.serverText}</p>
+        <div class="dc-address">
+          <code>{SERVER}</code>
+          <button type="button" class="dc-btn dc-btn--primary dc-copy" data-copy={SERVER} data-done={T.copied}>{T.copy}</button>
+        </div>
+        <p class="dc-links">
+          <a href={PACK}>{T.links[1]}</a>
+          <a href={MOD}>{T.links[0]}</a>
+          <a href={BUG}>{T.links[2]}</a>
+        </p>
       </div>
-    </div>
-    <div class="dc-server-links">
-      <a class="dc-btn dc-btn--cf" href={MOD}>{T.links[0]}</a>
-      <a class="dc-btn dc-btn--cf" href={PACK}>{T.links[1]}</a>
-      <a class="dc-btn dc-btn--ghost" href={BUG}>{T.links[2]}</a>
     </div>
   </section>
 
-  <aside class="dc-affiliate">
-    <p>{T.hosting}</p>
+  <aside class="dc-in dc-affiliate">
     <a href={APEX} rel="sponsored noopener" target="_blank">
-      <Image src={apex} alt={T.hostingAlt} widths={[640, 1000, 2000]} sizes="(max-width: 900px) 100vw, 900px" />
+      <Image src={apex} alt={T.hostingAlt} widths={[640, 1000, 2000]} sizes="(max-width: 1200px) 100vw, 1180px" />
     </a>
+    <p>{T.hosting}</p>
+    <p class="dc-note">{T.note}</p>
   </aside>
-
-  <p class="dc-note">{T.note}</p>
 </div>
 
 <script>
@@ -365,8 +352,7 @@ const groupIcons = [iGateway, iReturn, iCompass, iFragment];
       try {
         await navigator.clipboard.writeText(button.dataset.copy ?? '');
         button.textContent = button.dataset.done ?? label;
-        button.classList.add('is-done');
-        setTimeout(() => { button.textContent = label; button.classList.remove('is-done'); }, 1800);
+        setTimeout(() => { button.textContent = label; }, 1800);
       } catch {
         const code = button.previousElementSibling;
         if (code) getSelection()?.selectAllChildren(code);

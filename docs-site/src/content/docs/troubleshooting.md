@@ -14,7 +14,7 @@ Find your problem below. If nothing helps, [report it](#still-stuck): we read ev
 
 ## I can't join the server
 
-- **Version message:** your Dimensional Chaos version must be exactly the server's (1.1.7.1). Update the modpack.
+- **Version message:** your Dimensional Chaos version must be exactly the server's (1.1.7.2). Update the modpack.
 - **Server not in the list:** add `play-dc.shyzos.xyz` in **Multiplayer > Add Server**.
 
 ## The OneBlock won't break or drops nothing

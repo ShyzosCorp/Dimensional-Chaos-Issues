@@ -10,7 +10,7 @@ Tu peux jouer seul, avec des amis sur une île partagée, ou sur le serveur offi
 
 Rejoins **play-dc.shyzos.xyz**. Le modpack l’ajoute à ta liste de serveurs au premier lancement du jeu. Si tu l’as supprimé, ajoute-le toi-même dans **Multijoueur > Ajouter un serveur**.
 
-- Utilise la **même version de Dimensional Chaos** que le serveur (1.1.7.1). Sinon, le serveur refuse la connexion et t’explique pourquoi.
+- Utilise la **même version de Dimensional Chaos** que le serveur (1.1.7.2). Sinon, le serveur refuse la connexion et t’explique pourquoi.
 - La première fois, tu arrives au **hub**. Utilise la boussole ou le portail **Jouer** pour aller sur ton île. Voir [Hub et récompenses](../hub-and-rewards/).
 - `/discord` te donne une invitation au Discord de Dimensional Chaos.
 
@@ -61,7 +61,7 @@ Chaque carré d’île appartient à son équipe, ou à son joueur solo, revendi
 Les balles et les explosions causées par un joueur n’abîment pas les îles où ce joueur ne peut pas construire. Tu peux revendiquer des chunks avec Slate Teams dans l’Overworld, uniquement à côté de ton propre carré d’île.
 
 :::tip
-Sur les parties de ton île non revendiquées, les animaux peuvent encore être blessés par des flèches, des balles ou du feu venus de l’extérieur. Revendique les chunks de ton île avec Slate Teams pour les protéger.
+Tes animaux et tes villageois ne craignent ni les épées, ni les flèches, ni les tridents, ni les balles, ni les potions de dégâts des autres équipes, même sur les parties de ton île non revendiquées. Le feu et la lave peuvent encore les blesser : garde-les loin de tes enclos.
 :::
 
 ## Quitter, exclure ou céder

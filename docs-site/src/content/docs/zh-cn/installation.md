@@ -1,6 +1,6 @@
 ---
 title: "安装"
-description: "几次点击即可安装 OneBlock 整合包，或把 Dimensional Chaos 模组加入你自己的 NeoForge 整合包。1.1.7.1 所需环境。"
+description: "几次点击即可安装 OneBlock 整合包，或把 Dimensional Chaos 模组加入你自己的 NeoForge 整合包。1.1.7.2 所需环境。"
 ---
 
 最简单的玩法是 **Dimensional Chaos – OneBlock** 整合包。它会为你安装一切：NeoForge、模组本体、其他模组、任务书和设置。
@@ -27,7 +27,7 @@ description: "几次点击即可安装 OneBlock 整合包，或把 Dimensional C
 
 ## 加入官方服务器
 
-整合包第一次启动时会把官方服务器 **play-dc.shyzos.xyz** 加入你的服务器列表。你的 Dimensional Chaos 版本必须与服务器 **完全相同**（1.1.7.1），否则服务器会拒绝连接并给出提示。见 [队伍与多人游戏](../multiplayer/)。
+整合包第一次启动时会把官方服务器 **play-dc.shyzos.xyz** 加入你的服务器列表。你的 Dimensional Chaos 版本必须与服务器 **完全相同**（1.1.7.2），否则服务器会拒绝连接并给出提示。见 [队伍与多人游戏](../multiplayer/)。
 
 ## 在自己的整合包中使用模组
 

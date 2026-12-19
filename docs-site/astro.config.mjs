@@ -9,7 +9,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Dimensional Chaos',
-      description: 'Beginner-friendly player guides for the Dimensional Chaos mod and OneBlock modpack, up to date for 1.1.7.1.',
+      description: 'Beginner-friendly player guides for the Dimensional Chaos mod and OneBlock modpack, up to date for 1.1.7.2.',
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },
@@ -19,9 +19,6 @@ export default defineConfig({
       favicon: '/favicon.png',
       logo: { src: './src/assets/mark.png', replacesTitle: false },
       customCss: [
-        '@fontsource-variable/outfit/wght.css',
-        '@fontsource/pixelify-sans/500.css',
-        '@fontsource/pixelify-sans/700.css',
         './src/styles/custom.css',
       ],
       components: {
@@ -76,7 +73,7 @@ export default defineConfig({
           ],
         },
       ],
-      head: [{ tag: 'meta', attrs: { name: 'theme-color', content: '#0a0614' } }],
+      head: [{ tag: 'meta', attrs: { name: 'theme-color', content: '#0d0a1a' } }],
     }),
   ],
 });
